@@ -89,6 +89,7 @@ router.post('/suppliers', async (req, res, next) => {
         pan: String(pan || ''),
         address: String(address || ''),
         opening_balance: Number(openingBalance || 0),
+        payable_balance: Number(openingBalance || 0),
         active: Boolean(active),
         created_at: new Date().toISOString()
       };
@@ -116,6 +117,83 @@ router.put('/suppliers/:id', async (req, res, next) => {
   } catch (err) {
     next(err);
   }
+});
+
+// DELETE /api/gold-trade/suppliers/:id
+router.delete('/suppliers/:id', async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    await transaction(async (store) => {
+      ensureTradeCollections(store);
+      store.gold_suppliers = store.gold_suppliers.filter((s) => String(s.id) !== String(id));
+    });
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST /api/gold-trade/suppliers/:id/pay
+router.post('/suppliers/:id/pay', async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { amount, paymentMode = 'CASH', remarks = '' } = req.body;
+    const amt = Number(amount || 0);
+    if (amt <= 0) return res.status(400).json({ error: 'Positive payment amount is required.' });
+    const result = await transaction(async (store) => {
+      ensureTradeCollections(store);
+      if (!Array.isArray(store.supplier_payments)) store.supplier_payments = [];
+      const sup = store.gold_suppliers.find((s) => String(s.id) === String(id));
+      if (!sup) throw Object.assign(new Error('Supplier not found'), { status: 404 });
+
+      const today = new Date().toISOString().slice(0, 10);
+      const voucherNo = `SPAY-${String(Date.now()).slice(-6)}`;
+      sup.payable_balance = Math.max(0, Number(sup.payable_balance ?? sup.opening_balance ?? 0) - amt);
+
+      const payment = {
+        id: Date.now(),
+        voucher_no: voucherNo,
+        supplier_id: sup.id,
+        supplier_name: sup.name,
+        amount: amt,
+        payment_mode: String(paymentMode).toUpperCase(),
+        payment_date: today,
+        remarks: String(remarks || ''),
+        remaining_balance: sup.payable_balance,
+        created_at: new Date().toISOString()
+      };
+      store.supplier_payments.unshift(payment);
+
+      const creditAcc = String(paymentMode).toUpperCase() === 'CASH' ? 'Cash A/c' : 'Bank A/c';
+      postDoubleEntry(store, {
+        date: today,
+        voucherNo,
+        debitAccount: 'Supplier Payable A/c',
+        creditAccount: creditAcc,
+        amount: amt,
+        narration: `Supplier payment to ${sup.name} (${voucherNo})`,
+        refType: 'SUPPLIER_PAYMENT',
+        refId: payment.id,
+        paymentMode,
+        user: req.user?.username || 'Admin'
+      });
+
+      return { supplier: sup, payment };
+    });
+    res.status(201).json(result);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// GET /api/gold-trade/pending
+router.get('/pending', (req, res) => {
+  const store = getStore();
+  ensureTradeCollections(store);
+  const supplierPending = (store.gold_suppliers || []).filter((s) => Number(s.payable_balance ?? s.opening_balance ?? 0) > 0);
+  const savingsDue = (store.savings_enrollments || []).filter((e) => e.status === 'ACTIVE' && Number(e.installments_paid || 0) < Number(e.duration_months || 11));
+  const salesCreditPending = (store.gold_sales || []).filter((s) => Number(s.balance_amount || 0) > 0);
+  res.json({ supplierPending, savingsDue, salesCreditPending });
 });
 
 // GET /api/gold-trade/purchases
