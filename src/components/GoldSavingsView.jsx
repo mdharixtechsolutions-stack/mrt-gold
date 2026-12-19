@@ -194,6 +194,10 @@ export default function GoldSavingsView({ customers = [], onRefresh, defaultTab 
           <div className="text-[11px] font-medium text-slate-500">Today's Sales</div>
           <div className="text-lg font-bold text-indigo-700">₹{Number(dashStats.todayGoldSales).toLocaleString('en-IN')}</div>
         </button>
+        <button type="button" onClick={() => setActiveCardModal('active_savings')} className="text-left bg-white p-3 rounded-xl border border-slate-200 hover:border-blue-400 shadow-sm cursor-pointer transition">
+          <div className="text-[11px] font-medium text-slate-500">Total Savings</div>
+          <div className="text-lg font-bold text-amber-700">₹{enrollments.reduce((s, e) => s + Number(e.paid_amount || 0), 0).toLocaleString('en-IN')}</div>
+        </button>
         <button type="button" onClick={() => setActiveCardModal('cash_bank')} className="text-left bg-white p-3 rounded-xl border border-slate-200 hover:border-blue-400 shadow-sm cursor-pointer transition">
           <div className="text-[11px] font-medium text-slate-500">Cash</div>
           <div className="text-lg font-bold text-slate-800">₹{Number(dashStats.cashBalance).toLocaleString('en-IN')}</div>
