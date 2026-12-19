@@ -225,8 +225,8 @@ export default function GoldPurchaseView({ onRefresh }) {
               <input type="number" required placeholder="Rate/g ₹" value={item.ratePerGram} onChange={(e) => updateItem(idx, 'ratePerGram', e.target.value)} className="px-2 py-1.5 border rounded text-xs" />
               <div className="flex items-center gap-1">
                 <input type="number" placeholder="Making ₹" value={item.makingCost} onChange={(e) => updateItem(idx, 'makingCost', e.target.value)} className="px-2 py-1.5 border rounded text-xs w-full" />
-                <label className="px-2 py-1.5 bg-white border rounded text-[11px] cursor-pointer shrink-0" title="Upload Product Image">
-                  📷
+                <label className="px-2 py-1.5 bg-white border rounded text-[11px] cursor-pointer shrink-0 flex items-center gap-1" title="Upload Product Image">
+                  {item.imageUrl ? <img src={item.imageUrl} alt="item" className="w-5 h-5 object-cover rounded" /> : '📷'}
                   <input
                     type="file"
                     accept="image/*"

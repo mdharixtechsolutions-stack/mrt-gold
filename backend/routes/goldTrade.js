@@ -269,6 +269,7 @@ router.post('/purchases', async (req, res, next) => {
           purchase_no: purNo,
           purchase_date: today,
           gold_type: 'NEW_GOLD',
+          image_url: String(raw.imageUrl || ''),
           status: 'IN_STOCK',
           created_at: new Date().toISOString()
         };
