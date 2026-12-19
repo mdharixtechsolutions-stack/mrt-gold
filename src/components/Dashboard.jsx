@@ -301,6 +301,14 @@ export default function Dashboard({
           </p>
         </div>
 
+        {/* Top Switcher */}
+        <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <button type="button" onClick={() => onNavigate && onNavigate('dashboard')} className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-700 text-white shadow-xs">Pledge Dashboard</button>
+          <button type="button" onClick={() => onNavigate && onNavigate('gold_savings')} className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white">Gold Saving</button>
+          <button type="button" onClick={() => onNavigate && onNavigate('gold_purchase')} className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white">PO / Purchases</button>
+          <button type="button" onClick={() => onNavigate && onNavigate('gold_sales')} className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white">Sales Dashboard</button>
+        </div>
+
         <div className="flex flex-wrap items-center gap-2">
           {typeof onOpenCalculator === 'function' && (
             <button
