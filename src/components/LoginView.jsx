@@ -360,7 +360,7 @@ export default function LoginView({ onLoginSuccess, statusNotice = '' }) {
           <div className="lg:col-span-7 p-6 sm:p-10 bg-white rounded-3xl lg:rounded-l-none lg:rounded-r-3xl">
             {/* Mobile Logo */}
             <div className="lg:hidden mb-4">
-              <MRT GoldLogo />
+              <MRTGoldLogo />
             </div>
 
             {/* Welcome Back Header */}
