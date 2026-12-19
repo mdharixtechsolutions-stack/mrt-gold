@@ -20,6 +20,7 @@ const GoldSavingsView = lazy(() => import('./components/GoldSavingsView.jsx'));
 const GoldPurchaseView = lazy(() => import('./components/GoldPurchaseView.jsx'));
 const GoldInventoryView = lazy(() => import('./components/GoldInventoryView.jsx'));
 const GoldSalesView = lazy(() => import('./components/GoldSalesView.jsx'));
+const SupplierMasterView = lazy(() => import('./components/SupplierMasterView.jsx'));
 const MastersView = lazy(() => import('./components/MastersView.jsx'));
 const CustomerManager = lazy(() => import('./components/CustomerManager.jsx'));
 const PledgeForm = lazy(() => import('./components/PledgeForm.jsx'));
@@ -458,7 +459,7 @@ export default function App() {
   // Strict Role-Based Access Control check (deny-by-default using granular CRUD matrix)
   const canAccessModule = useCallback((mod, sub = null) => {
     if (!authUser) return false;
-    if (['gold_savings', 'gold_purchase', 'gold_inventory', 'gold_sales'].includes(mod)) return true;
+    if (['gold_savings', 'gold_savings_schemes', 'gold_purchase', 'gold_inventory', 'gold_sales', 'supplier_master'].includes(mod)) return true;
     if (mod === 'entry') {
       if (sub === 'pledge') return canDo(authUser, 'pledge', 'view');
       if (sub === 'repledge') return canDo(authUser, 'repledge', 'view');
@@ -848,6 +849,16 @@ export default function App() {
                     />
                   }
                 >
+                {/* Gold Savings Schemes */}
+                {currentModule === 'gold_savings_schemes' && (
+                  <GoldSavingsView customers={customers} onRefresh={() => loadAllData({ silent: true })} defaultTab="schemes" />
+                )}
+
+                {/* Supplier Master */}
+                {currentModule === 'supplier_master' && (
+                  <SupplierMasterView />
+                )}
+
                 {/* Gold Savings */}
                 {currentModule === 'gold_savings' && (
                   <GoldSavingsView customers={customers} onRefresh={() => loadAllData({ silent: true })} />

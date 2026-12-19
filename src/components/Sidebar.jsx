@@ -208,15 +208,41 @@ export default function Sidebar({
 
           {/* Gold Savings (Feature-flagged) */}
           {APP_CONFIG.features?.goldSavings && (
+            <>
+              <button
+                type="button"
+                onClick={() => handleNavClick('gold_savings_schemes')}
+                className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 transition-all cursor-pointer ${
+                  isModuleActive('gold_savings_schemes') ? topActiveCls : topIdleCls
+                }`}
+              >
+                <PiggyBank className={`w-4 h-4 shrink-0 ${isModuleActive('gold_savings_schemes') ? 'text-slate-950' : 'text-slate-400'}`} />
+                <span>Savings Scheme</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavClick('gold_savings')}
+                className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 transition-all cursor-pointer ${
+                  isModuleActive('gold_savings') ? topActiveCls : topIdleCls
+                }`}
+              >
+                <PiggyBank className={`w-4 h-4 shrink-0 ${isModuleActive('gold_savings') ? 'text-slate-950' : 'text-slate-400'}`} />
+                <span>Gold Savings</span>
+              </button>
+            </>
+          )}
+
+          {/* Supplier Master */}
+          {APP_CONFIG.features?.newGoldPurchaseSales && (
             <button
               type="button"
-              onClick={() => handleNavClick('gold_savings')}
+              onClick={() => handleNavClick('supplier_master')}
               className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 transition-all cursor-pointer ${
-                isModuleActive('gold_savings') ? topActiveCls : topIdleCls
+                isModuleActive('supplier_master') ? topActiveCls : topIdleCls
               }`}
             >
-              <PiggyBank className={`w-4 h-4 shrink-0 ${isModuleActive('gold_savings') ? 'text-slate-950' : 'text-slate-400'}`} />
-              <span>Gold Savings</span>
+              <ShoppingBag className={`w-4 h-4 shrink-0 ${isModuleActive('supplier_master') ? 'text-slate-950' : 'text-slate-400'}`} />
+              <span>Supplier Master</span>
             </button>
           )}
 

@@ -22,6 +22,7 @@ const DEFAULT_BILL_DESIGN = {
 };
 
 function ensureTradeCollections(store) {
+  if (!Array.isArray(store.gold_suppliers)) store.gold_suppliers = [];
   if (!Array.isArray(store.gold_purchases)) store.gold_purchases = [];
   if (!Array.isArray(store.gold_inventory)) store.gold_inventory = [];
   if (!Array.isArray(store.gold_sales)) store.gold_sales = [];
@@ -65,6 +66,57 @@ function postDoubleEntry(store, { date, voucherNo, debitAccount, creditAccount, 
     }
   );
 }
+
+// GET /api/gold-trade/suppliers
+router.get('/suppliers', (req, res) => {
+  const store = getStore();
+  ensureTradeCollections(store);
+  res.json({ suppliers: store.gold_suppliers });
+});
+
+// POST /api/gold-trade/suppliers
+router.post('/suppliers', async (req, res, next) => {
+  try {
+    const { name, phone = '', gstin = '', pan = '', address = '', openingBalance = 0, active = true } = req.body;
+    if (!name) return res.status(400).json({ error: 'Supplier name is required.' });
+    const supplier = await transaction(async (store) => {
+      ensureTradeCollections(store);
+      const item = {
+        id: Date.now(),
+        name: String(name).trim(),
+        phone: String(phone || ''),
+        gstin: String(gstin || ''),
+        pan: String(pan || ''),
+        address: String(address || ''),
+        opening_balance: Number(openingBalance || 0),
+        active: Boolean(active),
+        created_at: new Date().toISOString()
+      };
+      store.gold_suppliers.unshift(item);
+      return item;
+    });
+    res.status(201).json({ supplier });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// PUT /api/gold-trade/suppliers/:id
+router.put('/suppliers/:id', async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const supplier = await transaction(async (store) => {
+      ensureTradeCollections(store);
+      const idx = store.gold_suppliers.findIndex((s) => String(s.id) === String(id));
+      if (idx === -1) throw Object.assign(new Error('Supplier not found'), { status: 404 });
+      store.gold_suppliers[idx] = { ...store.gold_suppliers[idx], ...req.body, updated_at: new Date().toISOString() };
+      return store.gold_suppliers[idx];
+    });
+    res.json({ supplier });
+  } catch (err) {
+    next(err);
+  }
+});
 
 // GET /api/gold-trade/purchases
 router.get('/purchases', (req, res) => {

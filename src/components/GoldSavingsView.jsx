@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { PiggyBank, Plus, Users, Receipt, Award, CheckCircle2, RefreshCw } from 'lucide-react';
 import api from '../services/api';
 
-export default function GoldSavingsView({ customers = [], onRefresh }) {
-  const [activeTab, setActiveTab] = useState('enrollments');
+export default function GoldSavingsView({ customers = [], onRefresh, defaultTab = 'enrollments' }) {
+  const [activeTab, setActiveTab] = useState(defaultTab);
   const [schemes, setSchemes] = useState([]);
   const [enrollments, setEnrollments] = useState([]);
   const [loading, setLoading] = useState(false);
