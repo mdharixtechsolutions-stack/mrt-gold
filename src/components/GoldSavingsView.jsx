@@ -6,6 +6,13 @@ export default function GoldSavingsView({ customers = [], onRefresh, defaultTab 
   const [activeTab, setActiveTab] = useState(defaultTab);
   const [schemes, setSchemes] = useState([]);
   const [enrollments, setEnrollments] = useState([]);
+  const [dashStats, setDashStats] = useState({
+    totalCustomers: 0,
+    todayGoldSales: 0,
+    cashBalance: 0,
+    bankBalance: 0,
+    supplierOutstanding: 0
+  });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -40,12 +47,25 @@ export default function GoldSavingsView({ customers = [], onRefresh, defaultTab 
     setLoading(true);
     setError('');
     try {
-      const [sRes, eRes] = await Promise.all([
+      const [sRes, eRes, stRes, supRes] = await Promise.all([
         api.get('/gold-savings/schemes'),
-        api.get('/gold-savings/enrollments')
+        api.get('/gold-savings/enrollments'),
+        api.get('/stats').catch(() => ({ data: {} })),
+        api.get('/gold-trade/suppliers').catch(() => ({ data: { suppliers: [] } }))
       ]);
       setSchemes(sRes.data?.schemes || []);
       setEnrollments(eRes.data?.enrollments || []);
+      const supOut = (supRes.data?.suppliers || []).reduce(
+        (sum, s) => sum + Number(s.payable_balance ?? s.opening_balance ?? 0),
+        0
+      );
+      setDashStats({
+        totalCustomers: stRes.data?.totalCustomers || customers.length || 0,
+        todayGoldSales: stRes.data?.todayGoldSales || 0,
+        cashBalance: stRes.data?.cashBalance || 0,
+        bankBalance: stRes.data?.bankBalance || 0,
+        supplierOutstanding: supOut
+      });
     } catch (err) {
       setError(err.response?.data?.error || 'Failed to load Gold Savings data');
     } finally {
@@ -152,6 +172,38 @@ export default function GoldSavingsView({ customers = [], onRefresh, defaultTab 
 
       {error && <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">{error}</div>}
       {successMsg && <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm">{successMsg}</div>}
+
+      {/* Gold Dashboard Summary Cards */}
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-[11px] font-medium text-slate-500">Total Customers</div>
+          <div className="text-lg font-bold text-slate-800">{dashStats.totalCustomers}</div>
+        </div>
+        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-[11px] font-medium text-slate-500">Active Savings</div>
+          <div className="text-lg font-bold text-amber-700">{enrollments.filter((e) => e.status === 'ACTIVE').length}</div>
+        </div>
+        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-[11px] font-medium text-slate-500">Redeemed Savings</div>
+          <div className="text-lg font-bold text-emerald-700">{enrollments.filter((e) => e.status === 'REDEEMED').length}</div>
+        </div>
+        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-[11px] font-medium text-slate-500">Today's Sales</div>
+          <div className="text-lg font-bold text-indigo-700">₹{Number(dashStats.todayGoldSales).toLocaleString('en-IN')}</div>
+        </div>
+        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-[11px] font-medium text-slate-500">Cash</div>
+          <div className="text-lg font-bold text-slate-800">₹{Number(dashStats.cashBalance).toLocaleString('en-IN')}</div>
+        </div>
+        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-[11px] font-medium text-slate-500">Bank</div>
+          <div className="text-lg font-bold text-blue-700">₹{Number(dashStats.bankBalance).toLocaleString('en-IN')}</div>
+        </div>
+        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+          <div className="text-[11px] font-medium text-slate-500">Supplier Outstanding</div>
+          <div className="text-lg font-bold text-rose-700">₹{Number(dashStats.supplierOutstanding).toLocaleString('en-IN')}</div>
+        </div>
+      </div>
 
       {activeTab === 'schemes' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
