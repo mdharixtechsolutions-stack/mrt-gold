@@ -138,9 +138,9 @@ router.get('/', (req, res) => {
     const auditMissing = activePledges.filter((p) => auditState[p.id]?.status === 'missing').length;
 
     // Gold Savings, Inventory, Purchases & Sales Live Summary
-    const todayStr = new Date().toISOString().slice(0, 10);
+    const tradeTodayStr = new Date().toISOString().slice(0, 10);
     const todaySavingsCollection = (store.savings_installments || [])
-      .filter((i) => i.payment_date === todayStr)
+      .filter((i) => i.payment_date === tradeTodayStr)
       .reduce((sum, i) => sum + Number(i.amount || 0), 0);
     const totalSavingsLiability = (store.savings_enrollments || [])
       .filter((e) => e.status !== 'REDEEMED')
@@ -151,10 +151,10 @@ router.get('/', (req, res) => {
       inStockItems.reduce((sum, i) => sum + Number(i.net_weight || 0), 0).toFixed(3)
     );
     const todayGoldSales = (store.gold_sales || [])
-      .filter((s) => s.sale_date === todayStr)
+      .filter((s) => s.sale_date === tradeTodayStr)
       .reduce((sum, s) => sum + Number(s.net_payable || 0), 0);
     const todayGoldPurchases = (store.gold_purchases || [])
-      .filter((p) => p.purchase_date === todayStr)
+      .filter((p) => p.purchase_date === tradeTodayStr)
       .reduce((sum, p) => sum + Number(p.grand_total || 0), 0);
 
     res.json({
