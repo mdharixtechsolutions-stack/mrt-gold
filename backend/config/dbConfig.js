@@ -19,7 +19,7 @@ export const dbConfig = {
 
 export const appConfig = {
   port: Number(process.env.PORT || process.env.BACKEND_PORT) || 3000,
-  jwtSecret: process.env.MRT GOLD_JWT_SECRET || process.env.PAWN360_JWT_SECRET || 'MRT Gold_secure_default_secret_key_2026',
+  jwtSecret: process.env.MRT_GOLD_JWT_SECRET || process.env.PAWN360_JWT_SECRET || 'MRT_Gold_secure_default_secret_key_2026',
   statutorySafeLtvPercent: 75,
   govtInterestCapAnnual: 12.0
 };

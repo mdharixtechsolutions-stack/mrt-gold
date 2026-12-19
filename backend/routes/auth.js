@@ -9,7 +9,7 @@ import {
 const router = Router();
 
 const TOKEN_SECRET =
-  process.env.MRT GOLD_JWT_SECRET ||
+  process.env.MRT_GOLD_JWT_SECRET ||
   process.env.JWT_SECRET ||
   process.env.PAWN360_JWT_SECRET ||
   crypto.randomBytes(32).toString('hex');
