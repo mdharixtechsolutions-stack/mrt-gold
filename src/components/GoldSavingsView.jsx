@@ -11,8 +11,10 @@ export default function GoldSavingsView({ customers = [], onRefresh, defaultTab 
     todayGoldSales: 0,
     cashBalance: 0,
     bankBalance: 0,
-    supplierOutstanding: 0
+    supplierOutstanding: 0,
+    suppliers: []
   });
+  const [activeCardModal, setActiveCardModal] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -64,7 +66,8 @@ export default function GoldSavingsView({ customers = [], onRefresh, defaultTab 
         todayGoldSales: stRes.data?.todayGoldSales || 0,
         cashBalance: stRes.data?.cashBalance || 0,
         bankBalance: stRes.data?.bankBalance || 0,
-        supplierOutstanding: supOut
+        supplierOutstanding: supOut,
+        suppliers: supRes.data?.suppliers || []
       });
     } catch (err) {
       setError(err.response?.data?.error || 'Failed to load Gold Savings data');
@@ -173,37 +176,89 @@ export default function GoldSavingsView({ customers = [], onRefresh, defaultTab 
       {error && <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">{error}</div>}
       {successMsg && <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm">{successMsg}</div>}
 
-      {/* Gold Dashboard Summary Cards */}
+      {/* Gold Dashboard Summary Cards (Clickable) */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
-        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+        <button type="button" onClick={() => setActiveCardModal('customers')} className="text-left bg-white p-3 rounded-xl border border-slate-200 hover:border-blue-400 shadow-sm cursor-pointer transition">
           <div className="text-[11px] font-medium text-slate-500">Total Customers</div>
           <div className="text-lg font-bold text-slate-800">{dashStats.totalCustomers}</div>
-        </div>
-        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+        </button>
+        <button type="button" onClick={() => setActiveCardModal('active_savings')} className="text-left bg-white p-3 rounded-xl border border-slate-200 hover:border-blue-400 shadow-sm cursor-pointer transition">
           <div className="text-[11px] font-medium text-slate-500">Active Savings</div>
           <div className="text-lg font-bold text-amber-700">{enrollments.filter((e) => e.status === 'ACTIVE').length}</div>
-        </div>
-        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+        </button>
+        <button type="button" onClick={() => setActiveCardModal('redeemed_savings')} className="text-left bg-white p-3 rounded-xl border border-slate-200 hover:border-blue-400 shadow-sm cursor-pointer transition">
           <div className="text-[11px] font-medium text-slate-500">Redeemed Savings</div>
           <div className="text-lg font-bold text-emerald-700">{enrollments.filter((e) => e.status === 'REDEEMED').length}</div>
-        </div>
-        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+        </button>
+        <button type="button" onClick={() => setActiveCardModal('today_sales')} className="text-left bg-white p-3 rounded-xl border border-slate-200 hover:border-blue-400 shadow-sm cursor-pointer transition">
           <div className="text-[11px] font-medium text-slate-500">Today's Sales</div>
           <div className="text-lg font-bold text-indigo-700">₹{Number(dashStats.todayGoldSales).toLocaleString('en-IN')}</div>
-        </div>
-        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+        </button>
+        <button type="button" onClick={() => setActiveCardModal('cash_bank')} className="text-left bg-white p-3 rounded-xl border border-slate-200 hover:border-blue-400 shadow-sm cursor-pointer transition">
           <div className="text-[11px] font-medium text-slate-500">Cash</div>
           <div className="text-lg font-bold text-slate-800">₹{Number(dashStats.cashBalance).toLocaleString('en-IN')}</div>
-        </div>
-        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+        </button>
+        <button type="button" onClick={() => setActiveCardModal('cash_bank')} className="text-left bg-white p-3 rounded-xl border border-slate-200 hover:border-blue-400 shadow-sm cursor-pointer transition">
           <div className="text-[11px] font-medium text-slate-500">Bank</div>
           <div className="text-lg font-bold text-blue-700">₹{Number(dashStats.bankBalance).toLocaleString('en-IN')}</div>
-        </div>
-        <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+        </button>
+        <button type="button" onClick={() => setActiveCardModal('supplier_outstanding')} className="text-left bg-white p-3 rounded-xl border border-slate-200 hover:border-blue-400 shadow-sm cursor-pointer transition">
           <div className="text-[11px] font-medium text-slate-500">Supplier Outstanding</div>
           <div className="text-lg font-bold text-rose-700">₹{Number(dashStats.supplierOutstanding).toLocaleString('en-IN')}</div>
-        </div>
+        </button>
       </div>
+
+      {activeCardModal && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-xl p-5 w-full max-w-lg max-h-[80vh] overflow-y-auto shadow-xl space-y-3">
+            <div className="flex items-center justify-between border-b pb-2">
+              <h3 className="font-bold text-slate-800 capitalize">{activeCardModal.replace('_', ' ')} Details</h3>
+              <button onClick={() => setActiveCardModal(null)} className="px-2.5 py-1 rounded bg-slate-100 text-xs">Close</button>
+            </div>
+            {activeCardModal === 'customers' && (
+              <div className="space-y-1.5 text-sm">
+                {customers.map((c) => (
+                  <div key={c.id} className="flex justify-between p-2 bg-slate-50 rounded">
+                    <span className="font-medium">{c.name || c.full_name}</span>
+                    <span className="text-slate-500">{c.phone || c.mobile || '-'}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {(activeCardModal === 'active_savings' || activeCardModal === 'redeemed_savings') && (
+              <div className="space-y-1.5 text-sm">
+                {enrollments.filter((e) => e.status === (activeCardModal === 'active_savings' ? 'ACTIVE' : 'REDEEMED')).map((e) => (
+                  <div key={e.id} className="flex justify-between p-2 bg-slate-50 rounded">
+                    <span><b>{e.passbook_no}</b> • {e.customer_name}</span>
+                    <span className="font-semibold">₹{Number(e.paid_amount || 0).toLocaleString('en-IN')}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {activeCardModal === 'today_sales' && (
+              <div className="text-sm p-2 bg-indigo-50 rounded text-indigo-900">
+                Today's New Gold Sales Total: <b>₹{Number(dashStats.todayGoldSales).toLocaleString('en-IN')}</b>
+              </div>
+            )}
+            {activeCardModal === 'cash_bank' && (
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between p-2 bg-slate-50 rounded"><span>Cash Balance</span><b>₹{Number(dashStats.cashBalance).toLocaleString('en-IN')}</b></div>
+                <div className="flex justify-between p-2 bg-slate-50 rounded"><span>Bank Balance</span><b>₹{Number(dashStats.bankBalance).toLocaleString('en-IN')}</b></div>
+              </div>
+            )}
+            {activeCardModal === 'supplier_outstanding' && (
+              <div className="space-y-1.5 text-sm">
+                {(dashStats.suppliers || []).map((s) => (
+                  <div key={s.id} className="flex justify-between p-2 bg-slate-50 rounded">
+                    <span>{s.name}</span>
+                    <span className="font-semibold text-rose-700">₹{Number(s.payable_balance ?? s.opening_balance ?? 0).toLocaleString('en-IN')}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {activeTab === 'schemes' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
