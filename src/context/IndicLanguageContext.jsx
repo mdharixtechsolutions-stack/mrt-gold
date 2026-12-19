@@ -121,7 +121,7 @@ export function IndicLanguageProvider({ children }) {
       }
     };
 
-    window.MRT GoldGlobalTranslateInit = initGlobalTranslate;
+    window.MRTGoldGlobalTranslateInit = initGlobalTranslate;
 
     if (window.google?.translate?.TranslateElement) {
       initGlobalTranslate();

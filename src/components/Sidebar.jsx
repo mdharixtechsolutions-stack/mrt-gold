@@ -4,7 +4,6 @@ import {
   LuPiggyBank as PiggyBank,
   LuShoppingBag as ShoppingBag,
   LuPackage as Package,
-  LuReceipt as Receipt,
   LuLayoutDashboard as LayoutDashboard,
   LuDatabase as Database,
   LuUsers as Users,

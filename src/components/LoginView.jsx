@@ -21,7 +21,7 @@ import showroomPanelBg from '../assets/images/gold_finance_showroom_179517341501
 
 const USERNAME_OR_STAFF_PATTERN = /^[a-zA-Z0-9._-]{2,50}$/;
 
-function MRT GoldLogo() {
+function MRTGoldLogo() {
   return (
     <div className="flex flex-col items-center justify-center text-center">
       <div className="flex items-center gap-3">

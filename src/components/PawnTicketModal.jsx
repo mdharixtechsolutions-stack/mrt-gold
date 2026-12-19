@@ -416,7 +416,7 @@ export default function PawnTicketModal({
       }
     };
 
-    window.MRT GoldGoogleTranslateInit = initWidget;
+    window.MRTGoldGoogleTranslateInit = initWidget;
 
     if (window.google?.translate?.TranslateElement) {
       initWidget();
