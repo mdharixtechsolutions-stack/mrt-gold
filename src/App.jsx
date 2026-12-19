@@ -850,12 +850,12 @@ export default function App() {
                 >
                 {/* Gold Savings */}
                 {currentModule === 'gold_savings' && (
-                  <GoldSavingsView customers={customers} onRefresh={refreshData} />
+                  <GoldSavingsView customers={customers} onRefresh={() => loadAllData({ silent: true })} />
                 )}
 
                 {/* New Gold Purchase */}
                 {currentModule === 'gold_purchase' && (
-                  <GoldPurchaseView onRefresh={refreshData} />
+                  <GoldPurchaseView onRefresh={() => loadAllData({ silent: true })} />
                 )}
 
                 {/* Gold Inventory */}
@@ -865,7 +865,7 @@ export default function App() {
 
                 {/* New Gold Sales */}
                 {currentModule === 'gold_sales' && (
-                  <GoldSalesView customers={customers} onRefresh={refreshData} />
+                  <GoldSalesView customers={customers} onRefresh={() => loadAllData({ silent: true })} />
                 )}
 
                 {/* Dashboard */}
