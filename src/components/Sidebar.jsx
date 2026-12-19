@@ -156,7 +156,7 @@ export default function Sidebar({
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <span className="text-[16px] font-extrabold tracking-tight text-white font-sans">
-                  PLEDGE<span className="text-amber-400">360</span>
+                  MRT <span className="text-amber-400">GOLD</span>
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 font-medium truncate">
