@@ -24,6 +24,8 @@ import customerAppRouter from './backend/routes/customerApp.js';
 import approvalsRouter from './backend/routes/approvals.js';
 import scaleRouter from './backend/routes/scale.js';
 import syncRouter from './backend/routes/sync.js';
+import goldSavingsRouter from './backend/routes/goldSavings.js';
+import goldTradeRouter from './backend/routes/goldTrade.js';
 import errorHandler from './backend/middleware/errorHandler.js';
 
 dotenv.config();
@@ -175,6 +177,8 @@ async function startServer() {
     repaymentsRouter
   );
   app.use('/api/stats', requireAuth, requirePermission(['dashboard', 'reports', 'accounts']), statsRouter);
+  app.use('/api/gold-savings', requireAuth, goldSavingsRouter);
+  app.use('/api/gold-trade', requireAuth, goldTradeRouter);
   app.use('/api/masters', mastersRouter);
   app.use('/api/verify', requireAuth, verificationRouter);
   app.use('/api/staff', requireAuth, requirePermission('staff'), staffRouter);
