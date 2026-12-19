@@ -1,5 +1,12 @@
 import express from 'express';
-import { getStore, transaction } from '../db.js';
+import { getStore, flushStoreSync } from '../db.js';
+
+async function transaction(fn) {
+  const store = getStore();
+  const res = await fn(store);
+  flushStoreSync();
+  return res;
+}
 
 const router = express.Router();
 
