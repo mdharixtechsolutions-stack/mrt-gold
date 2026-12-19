@@ -247,6 +247,39 @@ export const api = {
     unauthorizedHandler = fn;
   },
 
+  // Generic HTTP helpers for modular views
+  get: async (url, config = {}) => {
+    const qs = config?.params
+      ? '?' + new URLSearchParams(Object.entries(config.params).filter(([, v]) => v !== undefined && v !== null && v !== '')).toString()
+      : '';
+    const res = await safeFetch(`${BASE_URL}${url}${qs === '?' ? '' : qs}`, { cache: 'no-store' });
+    const data = await handleResponse(res);
+    return { data };
+  },
+  post: async (url, body = {}) => {
+    const res = await safeFetch(`${BASE_URL}${url}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await handleResponse(res);
+    return { data };
+  },
+  put: async (url, body = {}) => {
+    const res = await safeFetch(`${BASE_URL}${url}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await handleResponse(res);
+    return { data };
+  },
+  delete: async (url) => {
+    const res = await safeFetch(`${BASE_URL}${url}`, { method: 'DELETE' });
+    const data = await handleResponse(res);
+    return { data };
+  },
+
   // Dynamic Active Branches (reuses existing Locations Master API, active only)
   getActiveBranches: () =>
     safeFetch(`${BASE_URL}/masters/locations?activeOnly=true`, { cache: 'no-store' }).then((res) =>
