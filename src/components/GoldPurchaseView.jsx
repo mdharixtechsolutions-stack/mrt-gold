@@ -15,6 +15,11 @@ const EMPTY_ITEM = {
 
 export default function GoldPurchaseView({ onRefresh }) {
   const [purchases, setPurchases] = useState([]);
+  const [suppliers, setSuppliers] = useState([]);
+  const [selectedSupplier, setSelectedSupplier] = useState(null);
+  const [showAddSupplier, setShowAddSupplier] = useState(false);
+  const [newSupplierName, setNewSupplierName] = useState('');
+  const [newSupplierPhone, setNewSupplierPhone] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -32,12 +37,31 @@ export default function GoldPurchaseView({ onRefresh }) {
   const loadPurchases = async () => {
     setLoading(true);
     try {
-      const res = await api.get('/gold-trade/purchases');
-      setPurchases(res.data?.purchases || []);
+      const [pRes, sRes] = await Promise.all([
+        api.get('/gold-trade/purchases'),
+        api.get('/gold-trade/suppliers')
+      ]);
+      setPurchases(pRes.data?.purchases || []);
+      setSuppliers((sRes.data?.suppliers || []).filter((s) => s.active !== false));
     } catch (err) {
       setError(err.response?.data?.error || 'Failed to load purchases');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleQuickAddSupplier = async (e) => {
+    e.preventDefault();
+    if (!newSupplierName.trim()) return;
+    const res = await api.post('/gold-trade/suppliers', { name: newSupplierName, phone: newSupplierPhone, active: true });
+    const created = res.data?.supplier;
+    setShowAddSupplier(false);
+    setNewSupplierName('');
+    setNewSupplierPhone('');
+    await loadPurchases();
+    if (created) {
+      setSelectedSupplier(created);
+      setForm({ ...form, supplierName: created.name, supplierPhone: created.phone || '', supplierGstin: created.gstin || '' });
     }
   };
 
@@ -131,7 +155,29 @@ export default function GoldPurchaseView({ onRefresh }) {
 
       <form onSubmit={handleSubmit} className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
-          <input type="text" required placeholder="Supplier / Party Name" value={form.supplierName} onChange={(e) => setForm({ ...form, supplierName: e.target.value })} className="px-3 py-2 border rounded-lg text-sm" />
+          <div className="flex gap-1">
+            <select
+              required
+              value={selectedSupplier?.id || ''}
+              onChange={(e) => {
+                const sup = suppliers.find((s) => String(s.id) === e.target.value);
+                setSelectedSupplier(sup || null);
+                setForm({
+                  ...form,
+                  supplierName: sup ? sup.name : '',
+                  supplierPhone: sup ? (sup.phone || '') : '',
+                  supplierGstin: sup ? (sup.gstin || '') : ''
+                });
+              }}
+              className="w-full px-3 py-2 border rounded-lg text-sm"
+            >
+              <option value="">Select Supplier</option>
+              {suppliers.map((s) => (
+                <option key={s.id} value={s.id}>{s.name}</option>
+              ))}
+            </select>
+            <button type="button" onClick={() => setShowAddSupplier(true)} className="px-2.5 py-2 bg-blue-50 text-blue-700 rounded-lg text-xs font-bold" title="Quick Add Supplier">+</button>
+          </div>
           <input type="text" placeholder="Supplier Phone" value={form.supplierPhone} onChange={(e) => setForm({ ...form, supplierPhone: e.target.value })} className="px-3 py-2 border rounded-lg text-sm" />
           <input type="text" placeholder="Supplier GSTIN" value={form.supplierGstin} onChange={(e) => setForm({ ...form, supplierGstin: e.target.value })} className="px-3 py-2 border rounded-lg text-sm" />
           <select value={form.paymentMode} onChange={(e) => setForm({ ...form, paymentMode: e.target.value })} className="px-3 py-2 border rounded-lg text-sm">
@@ -140,6 +186,14 @@ export default function GoldPurchaseView({ onRefresh }) {
           </select>
           <input type="number" step="0.1" placeholder="GST %" value={form.gstPercent} onChange={(e) => setForm({ ...form, gstPercent: e.target.value })} className="px-3 py-2 border rounded-lg text-sm" />
         </div>
+        {selectedSupplier && (
+          <div className="text-xs bg-blue-50 text-blue-800 px-3 py-2 rounded-lg flex flex-wrap gap-4">
+            <span><b>Supplier:</b> {selectedSupplier.name}</span>
+            <span><b>Phone:</b> {selectedSupplier.phone || '-'}</span>
+            <span><b>GSTIN:</b> {selectedSupplier.gstin || '-'}</span>
+            <span><b>Current Payable Balance:</b> ₹{Number(selectedSupplier.payable_balance ?? selectedSupplier.opening_balance ?? 0).toLocaleString()}</span>
+          </div>
+        )}
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">

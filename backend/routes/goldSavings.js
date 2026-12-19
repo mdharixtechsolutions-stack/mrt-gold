@@ -222,6 +222,45 @@ router.post('/installments', async (req, res, next) => {
   }
 });
 
+// PUT /api/gold-savings/enrollments/:id
+router.put('/enrollments/:id', async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const enrollment = await transaction(async (store) => {
+      ensureSavingsCollections(store);
+      const idx = store.savings_enrollments.findIndex((e) => String(e.id) === String(id));
+      if (idx === -1) throw Object.assign(new Error('Enrollment not found'), { status: 404 });
+      store.savings_enrollments[idx] = { ...store.savings_enrollments[idx], ...req.body, updated_at: new Date().toISOString() };
+      return store.savings_enrollments[idx];
+    });
+    res.json({ enrollment });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// DELETE /api/gold-savings/enrollments/:id
+router.delete('/enrollments/:id', async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    await transaction(async (store) => {
+      ensureSavingsCollections(store);
+      const removedInstIds = store.savings_installments
+        .filter((i) => String(i.enrollment_id) === String(id))
+        .map((i) => String(i.id));
+      store.savings_enrollments = store.savings_enrollments.filter((e) => String(e.id) !== String(id));
+      store.savings_installments = store.savings_installments.filter((i) => String(i.enrollment_id) !== String(id));
+      store.account_entries = store.account_entries.filter(
+        (a) => !(a.ref_type === 'GOLD_SAVINGS_INSTALLMENT' && removedInstIds.includes(String(a.ref_id))) &&
+               !(a.ref_type === 'GOLD_SAVINGS_REDEMPTION' && String(a.ref_id) === String(id))
+      );
+    });
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // POST /api/gold-savings/enrollments/:id/redeem
 router.post('/enrollments/:id/redeem', async (req, res, next) => {
   try {
