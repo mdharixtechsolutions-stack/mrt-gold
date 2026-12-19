@@ -339,6 +339,17 @@ export default function Sidebar({
                     <Gem className="w-3.5 h-3.5 shrink-0 opacity-80" />
                     <span>Jewel Master</span>
                   </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick('supplier_master')}
+                    className={`w-full flex items-center gap-2 px-3 py-1.5 text-[12.5px] leading-5 transition-colors cursor-pointer ${
+                      isModuleActive('supplier_master') ? childActiveCls : childIdleCls
+                    }`}
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                    <span>Supplier Master</span>
+                  </button>
                 </div>
               )}
             </div>
