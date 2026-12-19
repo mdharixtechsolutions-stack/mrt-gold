@@ -104,7 +104,7 @@ export default function GoldSalesView({ customers = [], onRefresh }) {
       loadData();
       if (onRefresh) onRefresh();
     } catch (err) {
-      setError(err.response?.data?.error || 'Failed to complete sale');
+      setError(err.response?.data?.error || err.message || 'Failed to complete sale');
     }
   };
 
