@@ -143,7 +143,15 @@ export default function PendingListView({
     }
     if (!search.trim()) return true;
     const q = search.toLowerCase();
-    return (
+    const [tradePending, setTradePending] = useState({ supplierPending: [], savingsDue: [], salesCreditPending: [] });
+
+  useEffect(() => {
+    api.get('/gold-trade/pending')
+      .then((res) => { if (res.data) setTradePending(res.data); })
+      .catch(() => {});
+  }, []);
+
+  return (
       p.pledge_no?.toLowerCase().includes(q) ||
       p.customer_name?.toLowerCase().includes(q) ||
       p.customer_phone?.includes(q) ||
@@ -224,6 +232,14 @@ export default function PendingListView({
     ? Number(auctionModalPledge.totalDues || 0) + (Number(bidForm.auction_expenses) || 0)
     : 0;
   const modalNetDiff = Math.round((Number(bidForm.winning_bid_amount) || 0) - modalTotalDuesWithExpenses);
+
+  const [tradePending, setTradePending] = useState({ supplierPending: [], savingsDue: [], salesCreditPending: [] });
+
+  useEffect(() => {
+    api.get('/gold-trade/pending')
+      .then((res) => { if (res.data) setTradePending(res.data); })
+      .catch(() => {});
+  }, []);
 
   return (
     <div className="space-y-6">
