@@ -13,6 +13,8 @@ export default function SupplierMasterView() {
   const [payingSupplier, setPayingSupplier] = useState(null);
   const [payForm, setPayForm] = useState({ amount: '', paymentMode: 'CASH', remarks: '' });
   const [form, setForm] = useState(EMPTY_FORM);
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
 
   const loadSuppliers = async () => {
     setLoading(true);
@@ -32,15 +34,23 @@ export default function SupplierMasterView() {
 
   const handleSave = async (e) => {
     e.preventDefault();
-    if (editingId) {
-      await api.put(`/gold-trade/suppliers/${editingId}`, form);
-    } else {
-      await api.post('/gold-trade/suppliers', form);
+    setError('');
+    setSaving(true);
+    try {
+      if (editingId) {
+        await api.put(`/gold-trade/suppliers/${editingId}`, form);
+      } else {
+        await api.post('/gold-trade/suppliers', form);
+      }
+      setShowModal(false);
+      setEditingId(null);
+      setForm(EMPTY_FORM);
+      await loadSuppliers();
+    } catch (err) {
+      setError(err.response?.data?.error || err.message || 'Failed to save supplier');
+    } finally {
+      setSaving(false);
     }
-    setShowModal(false);
-    setEditingId(null);
-    setForm(EMPTY_FORM);
-    loadSuppliers();
   };
 
   const handleDelete = async (s) => {
@@ -142,6 +152,7 @@ export default function SupplierMasterView() {
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
           <form onSubmit={handleSave} className="bg-white rounded-xl p-5 w-full max-w-md space-y-3 shadow-xl">
             <h3 className="font-bold text-slate-800">{editingId ? 'Edit Supplier' : 'Add Supplier'}</h3>
+            {error && <div className="p-2 rounded bg-red-50 border border-red-200 text-red-700 text-xs">{error}</div>}
             <input type="text" required placeholder="Supplier Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-3 py-2 border rounded-lg text-sm" />
             <input type="text" placeholder="Contact Phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-3 py-2 border rounded-lg text-sm" />
             <div className="grid grid-cols-2 gap-2">
@@ -152,7 +163,7 @@ export default function SupplierMasterView() {
             <input type="number" placeholder="Opening Balance ₹" value={form.openingBalance} onChange={(e) => setForm({ ...form, openingBalance: e.target.value })} className="w-full px-3 py-2 border rounded-lg text-sm" />
             <div className="flex justify-end gap-2 pt-2">
               <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 rounded-lg bg-slate-100 text-sm">Cancel</button>
-              <button type="submit" className="px-4 py-2 rounded-lg bg-blue-700 text-white text-sm font-medium">Save</button>
+              <button type="submit" disabled={saving} className="px-4 py-2 rounded-lg bg-blue-700 text-white text-sm font-medium disabled:opacity-50">{saving ? 'Saving...' : 'Save'}</button>
             </div>
           </form>
         </div>
