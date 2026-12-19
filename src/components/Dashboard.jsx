@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import GoldSavingsView from './GoldSavingsView.jsx';
 import {
   LuTrendingUp as TrendingUp,
   LuCoins as Coins,
@@ -67,6 +68,7 @@ export default function Dashboard({
   onNavigate,
   onOpenCalculator
 }) {
+  const [activeTab, setActiveTab] = useState('main');
   const today = new Date();
   const todayStr = today.toISOString().split('T')[0];
   const monthlyDisbursementData = React.useMemo(
@@ -305,15 +307,23 @@ export default function Dashboard({
         <div className="inline-flex items-center bg-white p-1.5 rounded-full border border-slate-200 shadow-sm">
           <button
             type="button"
-            onClick={() => onNavigate && onNavigate('dashboard')}
-            className="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 shadow-md transition-all cursor-pointer"
+            onClick={() => setActiveTab('main')}
+            className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+              activeTab === 'main'
+                ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 shadow-md'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
           >
             Main Dashboard
           </button>
           <button
             type="button"
-            onClick={() => onNavigate && onNavigate('gold_savings')}
-            className="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer"
+            onClick={() => setActiveTab('gold-savings')}
+            className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+              activeTab === 'gold-savings'
+                ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 shadow-md'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
           >
             Gold Savings Dashboard
           </button>
