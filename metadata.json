@@ -1,0 +1,10 @@
+{
+  "name": "MRT Gold - Gold Finance & Pledge Management",
+  "description": "Comprehensive Gold Loan & Pawn Broker ERP featuring customer e-KYC, gold appraisal, pawn ticketing, bank repledge margins, and flexible interest schemes.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

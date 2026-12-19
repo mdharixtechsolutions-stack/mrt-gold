@@ -1,0 +1,1361 @@
+{
+  "goldRates": {
+    "rate24k": 7850,
+    "rate22k": 7200,
+    "rate18k": 5890,
+    "silverRate10g": 960,
+    "previousRate24k": 7920,
+    "previousRate22k": 7260,
+    "previousRate18k": 5940,
+    "previousSilverRate10g": 970,
+    "safeLtvThreshold": 75,
+    "updatedAt": "2026-11-27T16:08:12.737Z",
+    "rateHistory": [
+      {
+        "date": "2026-11-25",
+        "rate24k": 7960,
+        "rate22k": 7300,
+        "rate18k": 5970,
+        "silverRate10g": 975
+      },
+      {
+        "date": "2026-11-26",
+        "rate24k": 7920,
+        "rate22k": 7260,
+        "rate18k": 5940,
+        "silverRate10g": 970
+      },
+      {
+        "date": "2026-11-27",
+        "rate24k": 7850,
+        "rate22k": 7200,
+        "rate18k": 5890,
+        "silverRate10g": 960
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "id": 1,
+      "scheme_code": "SCH-SGL-15",
+      "scheme_name": "Standard Single Slab (1.5% / mo)",
+      "description": "Single-mode fixed tenure gold loan with flat 1.50% monthly simple interest (18% p.a.)",
+      "scheme_mode": "single",
+      "calc_type": "Simple Interest",
+      "tenure_months": 12,
+      "total_dues": 12,
+      "interest_rate_monthly": 1.5,
+      "interest_rate_annual": 18,
+      "min_days": 7,
+      "max_tenure_months": 12,
+      "overdue_penalty_rate": 2,
+      "slab_days": 15,
+      "within_slab_calc": "day_wise",
+      "beyond_slab_calc": "full_month",
+      "interest_rounding": "nearest_1",
+      "monthly_rates": [],
+      "slab_config": null,
+      "is_active": 1
+    },
+    {
+      "id": 2,
+      "scheme_code": "SCH-MON-STEP",
+      "scheme_name": "Flexible Monthly Step-Up (6 Months)",
+      "description": "Month-by-month dynamic interest schedule: Month 1 @ 1.0%, Month 2 @ 1.25%, Month 3+ @ 1.50%–2.00%",
+      "scheme_mode": "monthly",
+      "calc_type": "Monthly Dynamic",
+      "tenure_months": 6,
+      "total_dues": 6,
+      "interest_rate_monthly": 1.5,
+      "interest_rate_annual": 18,
+      "min_days": 7,
+      "max_tenure_months": 6,
+      "overdue_penalty_rate": 2.5,
+      "slab_days": 15,
+      "within_slab_calc": "day_wise",
+      "beyond_slab_calc": "full_month",
+      "interest_rounding": "nearest_1",
+      "monthly_rates": [
+        {
+          "month": 1,
+          "rate_monthly": 1,
+          "rate_annual": 12
+        },
+        {
+          "month": 2,
+          "rate_monthly": 1.25,
+          "rate_annual": 15
+        },
+        {
+          "month": 3,
+          "rate_monthly": 1.5,
+          "rate_annual": 18
+        },
+        {
+          "month": 4,
+          "rate_monthly": 1.75,
+          "rate_annual": 21
+        },
+        {
+          "month": 5,
+          "rate_monthly": 1.75,
+          "rate_annual": 21
+        },
+        {
+          "month": 6,
+          "rate_monthly": 2,
+          "rate_annual": 24
+        }
+      ],
+      "slab_config": null,
+      "is_active": 1
+    },
+    {
+      "id": 3,
+      "scheme_code": "SCH-SLAB-SPL",
+      "scheme_name": "Super Saver Multi-Slab Tier",
+      "description": "Tiered interval slabs: Months 1–3 @ 12% p.a., Months 4–6 @ 18% p.a., Months 7–12 @ 24% p.a.",
+      "scheme_mode": "slab",
+      "calc_type": "Slab Based",
+      "tenure_months": 12,
+      "total_dues": 12,
+      "interest_rate_monthly": 1.5,
+      "interest_rate_annual": 18,
+      "min_days": 15,
+      "max_tenure_months": 12,
+      "overdue_penalty_rate": 3,
+      "slab_days": 15,
+      "within_slab_calc": "day_wise",
+      "beyond_slab_calc": "full_month",
+      "interest_rounding": "nearest_1",
+      "monthly_rates": [],
+      "slab_config": [
+        {
+          "from_month": 1,
+          "to_month": 3,
+          "rate_pa": 12,
+          "rate_pm": 1
+        },
+        {
+          "from_month": 4,
+          "to_month": 6,
+          "rate_pa": 18,
+          "rate_pm": 1.5
+        },
+        {
+          "from_month": 7,
+          "to_month": 12,
+          "rate_pa": 24,
+          "rate_pm": 2
+        }
+      ],
+      "is_active": 1
+    },
+    {
+      "id": 4,
+      "scheme_code": "SCH-SLAB-15D",
+      "scheme_name": "Test 15-Day Slab Scheme",
+      "description": "Test slab calculation with 15 days rule",
+      "scheme_mode": "single",
+      "calc_type": "Simple Interest",
+      "tenure_months": 12,
+      "total_dues": 12,
+      "max_tenure_months": 12,
+      "interest_rate_monthly": 2,
+      "interest_rate_annual": 24,
+      "min_days": 7,
+      "overdue_penalty_rate": 2,
+      "slab_days": 15,
+      "within_slab_calc": "day_wise",
+      "beyond_slab_calc": "full_month",
+      "interest_rounding": "nearest_10",
+      "monthly_rates": [],
+      "slab_config": null,
+      "is_active": 1
+    },
+    {
+      "id": 5,
+      "scheme_code": "SCH-SGL-05",
+      "scheme_name": "gjuj",
+      "description": "",
+      "scheme_mode": "single",
+      "calc_type": "Simple Interest",
+      "tenure_months": 12,
+      "total_dues": 12,
+      "max_tenure_months": 12,
+      "interest_rate_monthly": 1.5,
+      "interest_rate_annual": 18,
+      "min_days": 7,
+      "overdue_penalty_rate": 2,
+      "slab_days": 15,
+      "within_slab_calc": "day_wise",
+      "beyond_slab_calc": "full_month",
+      "interest_rounding": "nearest_1",
+      "finish_month": 12,
+      "finish_month_after_int_pct": 0,
+      "monthly_rates": [],
+      "slab_config": null,
+      "is_active": 1
+    }
+  ],
+  "locations": [
+    {
+      "id": 1,
+      "location_code": "LOC-TNG-01",
+      "location_name": "T. Nagar Main Branch",
+      "location_type": "branch",
+      "address": "No. 45, Bazaar Road, T. Nagar",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "pincode": "600017",
+      "phone": "+91 44 2434 5678",
+      "in_charge": "R. Srinivasan",
+      "vault_capacity_kg": 50,
+      "is_active": 1
+    },
+    {
+      "id": 2,
+      "location_code": "LOC-ANN-02",
+      "location_name": "Anna Nagar Vault Hub",
+      "location_type": "vault_warehouse",
+      "address": "Plot 12, 2nd Avenue, Anna Nagar West",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "pincode": "600040",
+      "phone": "+91 44 2626 9911",
+      "in_charge": "K. Priya",
+      "vault_capacity_kg": 100,
+      "is_active": 1
+    },
+    {
+      "id": 3,
+      "location_code": "LOC-TBM-03",
+      "location_name": "Tambaram Gateway Branch",
+      "location_type": "branch",
+      "address": "28, GST Road, Tambaram Sanatorium",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "pincode": "600045",
+      "phone": "+91 44 2226 4433",
+      "in_charge": "S. Chandran",
+      "vault_capacity_kg": 40,
+      "is_active": 1
+    },
+    {
+      "id": 4,
+      "location_code": "LOC-VEL-04",
+      "location_name": "Velachery Legacy Branch",
+      "location_type": "branch",
+      "address": "104, 100 Feet Bypass Road, Velachery",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "pincode": "600042",
+      "phone": "+91 44 2243 1100",
+      "in_charge": "Archived",
+      "vault_capacity_kg": 25,
+      "is_active": 0
+    }
+  ],
+  "associates": [
+    {
+      "id": 1,
+      "associate_code": "ASSOC-SBI-01",
+      "name": "State Bank of India",
+      "institution_type": "commercial_bank",
+      "branch": "Anna Nagar West Branch",
+      "ifsc_code": "SBIN0001234",
+      "contact_person": "V. Anand (AGM Loans)",
+      "phone": "9840199881",
+      "email": "agm.loans@sbi.co.in",
+      "base_interest_rate_pa": 8.5,
+      "max_credit_limit": 15000000,
+      "active_repledged_amount": 320000,
+      "is_active": 1
+    },
+    {
+      "id": 2,
+      "associate_code": "ASSOC-IB-02",
+      "name": "Indian Bank",
+      "institution_type": "commercial_bank",
+      "branch": "T. Nagar SME Branch",
+      "ifsc_code": "IDIB000T012",
+      "contact_person": "M. Sangeetha (Chief Mgr)",
+      "phone": "9443211223",
+      "email": "tnagar.sme@indianbank.co.in",
+      "base_interest_rate_pa": 8.75,
+      "max_credit_limit": 10000000,
+      "active_repledged_amount": 0,
+      "is_active": 1
+    },
+    {
+      "id": 3,
+      "associate_code": "ASSOC-CNRB-03",
+      "name": "Canara Bank",
+      "institution_type": "commercial_bank",
+      "branch": "Parrys Corner Branch",
+      "ifsc_code": "CNRB0000456",
+      "contact_person": "G. Mohan",
+      "phone": "9884022331",
+      "email": "parrys@canarabank.com",
+      "base_interest_rate_pa": 8.65,
+      "max_credit_limit": 12000000,
+      "active_repledged_amount": 0,
+      "is_active": 1
+    },
+    {
+      "id": 4,
+      "associate_code": "ASSOC-MUTH-04",
+      "name": "Muthoot Finance NBFC",
+      "institution_type": "nbfc",
+      "branch": "Regional Refinance Desk",
+      "ifsc_code": "MUTH000099",
+      "contact_person": "George Mathew",
+      "phone": "9790812345",
+      "email": "refinance@muthoot.com",
+      "base_interest_rate_pa": 10.5,
+      "max_credit_limit": 25000000,
+      "active_repledged_amount": 0,
+      "is_active": 1
+    }
+  ],
+  "jewelMaster": [
+    {
+      "id": 1,
+      "category": "Gold",
+      "item_name": "Traditional Bangles (வளையல்)",
+      "standard_purity": "22K (916)",
+      "deduction_rule": "Wax/Lac Dross Deduction (1-2%)",
+      "description": "Plain or antique studded pair bangles",
+      "is_active": 1
+    },
+    {
+      "id": 2,
+      "category": "Gold",
+      "item_name": "Rope / Figaro Chain (தங்க சங்கிலி)",
+      "standard_purity": "22K (916)",
+      "deduction_rule": "Hook/Solder Deduction (0.2g)",
+      "description": "Machine made or handcrafted gold chain",
+      "is_active": 1
+    },
+    {
+      "id": 3,
+      "category": "Gold",
+      "item_name": "Bridal Choker Necklace (ஆரம்)",
+      "standard_purity": "22K (916)",
+      "deduction_rule": "Actual Enamel/Stone Deduction",
+      "description": "Heavy bridal necklace with stones",
+      "is_active": 1
+    },
+    {
+      "id": 4,
+      "category": "Gold",
+      "item_name": "Sovereign Bullion Coin (தங்க காசு)",
+      "standard_purity": "24K (999)",
+      "deduction_rule": "Zero Deduction",
+      "description": "Certified pure gold 8g/4g coin",
+      "is_active": 1
+    },
+    {
+      "id": 5,
+      "category": "Gold",
+      "item_name": "Men Signet Ring (மோதிரம்)",
+      "standard_purity": "22K (916)",
+      "deduction_rule": "Synthetic Stone Deduction",
+      "description": "Cast gold gent or lady ring",
+      "is_active": 1
+    },
+    {
+      "id": 6,
+      "category": "Gold",
+      "item_name": "Lakshmi Hanging Jhumkas (ஜிமிக்கி)",
+      "standard_purity": "22K (916)",
+      "deduction_rule": "Screw/Stem Actual Deduction",
+      "description": "Traditional design earrings",
+      "is_active": 1
+    },
+    {
+      "id": 7,
+      "category": "Silver",
+      "item_name": "Silver Anklet Kolusu (கொலுசு)",
+      "standard_purity": "925 Silver",
+      "deduction_rule": "Steel Screw Deduction (0.5g)",
+      "description": "Hallmarked fine silver anklets",
+      "is_active": 1
+    }
+  ],
+  "staff": [
+    {
+      "id": 1,
+      "staff_code": "STF-01",
+      "username": "admin",
+      "password_hash": "scrypt$2b067c960880b4f0fbffa2aa0237fd1b$97d0f1e2ad9e7c490f2343e8cd3655f85710ee013cfcfe43242b9f34d38479e59d48dad3a7b07e0c964716581f0332732cdb0cef3e271654e292dad8f330038a",
+      "full_name": "System Super Administrator",
+      "role": "Super Admin",
+      "phone": "9840001100",
+      "branch_location_id": 1,
+      "branch_name": "T. Nagar Main Branch",
+      "all_branches": true,
+      "login_from_time": "00:00",
+      "login_to_time": "23:59",
+      "permissions": [
+        "dashboard",
+        "masters",
+        "customer",
+        "entry",
+        "action_list",
+        "pending_list",
+        "reports",
+        "accounts",
+        "staff",
+        "settings"
+      ],
+      "allowed_company_ids": [
+        1,
+        2
+      ],
+      "is_active": 1
+    },
+    {
+      "id": 2,
+      "staff_code": "STF-02",
+      "username": "srinivasan",
+      "password_hash": "scrypt$be35d68a95691ac58cfc2dc2f088280d$cf032950c9116c434a55eac97867c9847da96ce359a4eb8e435c60aefc73996899aacb4e79e510caf1e9f8d0e9e01571f46f6f074373f500289f81b12c49fd0f",
+      "full_name": "R. Srinivasan",
+      "role": "Admin",
+      "phone": "9840112233",
+      "branch_location_id": 1,
+      "branch_name": "T. Nagar Main Branch",
+      "all_branches": true,
+      "login_from_time": "00:00",
+      "login_to_time": "23:59",
+      "permissions": [
+        "dashboard",
+        "masters",
+        "customer",
+        "entry",
+        "action_list",
+        "pending_list",
+        "reports",
+        "accounts",
+        "staff",
+        "settings"
+      ],
+      "allowed_company_ids": [
+        1,
+        2
+      ],
+      "is_active": 1
+    },
+    {
+      "id": 3,
+      "staff_code": "STF-03",
+      "username": "manager",
+      "password_hash": "scrypt$1ec5ffe277643efac31d28c1f663ea46$219d2a0794762ac44a803f5daeae358c1371e21d52490be50c9ffd8e639c0b84513bdf0b34161ecb4b36f56598fe87a7e530dab62c5d3082633c2f24c2073bfc",
+      "full_name": "Anna Nagar Branch Manager",
+      "role": "Manager",
+      "phone": "9840001102",
+      "branch_location_id": 2,
+      "branch_name": "Anna Nagar Vault Hub",
+      "all_branches": false,
+      "login_from_time": "00:00",
+      "login_to_time": "23:59",
+      "permissions": [
+        "dashboard",
+        "masters",
+        "customer",
+        "entry",
+        "action_list",
+        "pending_list",
+        "reports",
+        "accounts"
+      ],
+      "allowed_company_ids": [
+        1,
+        2
+      ],
+      "is_active": 1,
+      "email": "annanagar@pledge360.in"
+    },
+    {
+      "id": 4,
+      "staff_code": "STF-04",
+      "username": "office",
+      "password_hash": "scrypt$e00a28c15ec2379f6648600f1f63f615$6c8a07500f5aa86020e17d887b960bd4f0511209ddb30e8128be8e2980935bb03c92ffc04af3fd16fb072909f1058c5a4a0fb864c7f3be65a51ac3d5b11c8a38",
+      "full_name": "S. Deepika",
+      "role": "Office Staff",
+      "phone": "9840556677",
+      "branch_location_id": 1,
+      "branch_name": "T. Nagar Main Branch",
+      "all_branches": false,
+      "login_from_time": "00:00",
+      "login_to_time": "23:59",
+      "permissions": [
+        "dashboard",
+        "customer",
+        "entry",
+        "action_list",
+        "pending_list",
+        "reports"
+      ],
+      "allowed_company_ids": [
+        1,
+        2
+      ],
+      "is_active": 1
+    },
+    {
+      "id": 5,
+      "staff_code": "STF-05",
+      "username": "cashier",
+      "password_hash": "scrypt$f28113f5cf98bbbfa5b7cb18d75ac311$d62f534d03f2292106fe037a922cc880b096ab3dbb447da0f6675aab3f9781329736c70b3d15d299d7ebbb7e870374fe9163f250cf9baacbb86dfe465fa272be",
+      "full_name": "M. Rajesh",
+      "role": "Cashier",
+      "phone": "9790887766",
+      "branch_location_id": 1,
+      "branch_name": "T. Nagar Main Branch",
+      "all_branches": false,
+      "login_from_time": "00:00",
+      "login_to_time": "23:59",
+      "permissions": [
+        "dashboard",
+        "customer",
+        "entry",
+        "action_list",
+        "pending_list"
+      ],
+      "allowed_company_ids": [
+        1
+      ],
+      "is_active": 1
+    },
+    {
+      "id": 6,
+      "staff_code": "STF-TNG-01",
+      "username": "tnagar",
+      "password_hash": "scrypt$ec7698fe7ee480e8f3b93c09a149b637$615dd474cfce06305c53ebf1cdaea32eee11b413ca20d86e5b195a675e7922650224fe0c0bafa95d045d50c9790b9e763576b4d3efe3e002a4d3ab900d03732f",
+      "full_name": "T. Nagar Branch Manager",
+      "role": "Manager",
+      "phone": "9840001101",
+      "email": "tnagar@pledge360.in",
+      "branch_location_id": 1,
+      "branch_name": "T. Nagar Main Branch",
+      "all_branches": false,
+      "login_from_time": "00:00",
+      "login_to_time": "23:59",
+      "permissions": [
+        "dashboard",
+        "masters",
+        "customer",
+        "entry",
+        "action_list",
+        "pending_list",
+        "reports",
+        "accounts"
+      ],
+      "allowed_company_ids": [
+        1,
+        2
+      ],
+      "is_active": 1
+    },
+    {
+      "id": 7,
+      "staff_code": "STF-TBM-03",
+      "username": "tambaram",
+      "password_hash": "scrypt$c7add8ef2a45dc9287eee2d159c41d9d$8942a57c6b86fc21d2a03becc43d4899fa700a1607914ee74c8b4e57043a3eb5b66ccb9e843c605635837fdfb20503df0c904aa5441f7a979d1fe37faf52b738",
+      "full_name": "Tambaram Branch Manager",
+      "role": "Manager",
+      "phone": "9840001103",
+      "email": "tambaram@pledge360.in",
+      "branch_location_id": 3,
+      "branch_name": "Tambaram Gateway Branch",
+      "all_branches": false,
+      "login_from_time": "00:00",
+      "login_to_time": "23:59",
+      "permissions": [
+        "dashboard",
+        "masters",
+        "customer",
+        "entry",
+        "action_list",
+        "pending_list",
+        "reports",
+        "accounts"
+      ],
+      "allowed_company_ids": [
+        1,
+        2
+      ],
+      "is_active": 1
+    }
+  ],
+  "staffAttendance": [],
+  "staffSalarySlips": [],
+  "staffLoginLogs": [],
+  "passwordResetRequests": [],
+  "companies": [
+    {
+      "id": 1,
+      "company_name": "Sri Murugan Gold Finance",
+      "short_code": "SMGF",
+      "tagline": "Authorized Pawn Brokers & Gold Loan Bankers",
+      "address": "No. 45, Bazaar Road, T. Nagar, Chennai - 600017",
+      "phone": "+91 44 2434 5678, +91 98401 12233",
+      "email": "operations@pledge360.in",
+      "upi_id": "srimurugangold@upi",
+      "license_no": "PB/CHN/2026/891",
+      "gst_no": "33AAACP3601K1Z5",
+      "logo_url": "",
+      "pledge_prefix": "PKT",
+      "repledge_prefix": "RPL",
+      "receipt_prefix": "RCP",
+      "voucher_prefix": "VCH",
+      "is_default": true,
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "company_name": "Murugan Bankers & Jewellers",
+      "short_code": "MBJ",
+      "tagline": "Licensed Jewellery Pledge & Bullion Bankers",
+      "address": "No. 45, First Floor, Bazaar Road, T. Nagar, Chennai - 600017",
+      "phone": "+91 44 2434 9900, +91 98401 44556",
+      "email": "accounts.mbj@pledge360.in",
+      "upi_id": "muruganbankers@upi",
+      "license_no": "PB/CHN/2026/942",
+      "gst_no": "33AABCM9420D1Z2",
+      "logo_url": "",
+      "pledge_prefix": "MBJ",
+      "repledge_prefix": "MRPL",
+      "receipt_prefix": "MRCP",
+      "voucher_prefix": "MVCH",
+      "is_default": false,
+      "is_active": true
+    }
+  ],
+  "settings": {
+    "company_name": "Sri Murugan Gold Finance",
+    "license_no": "PB/CHN/2026/891",
+    "gstin": "33AAACP3601K1Z5",
+    "tagline": "Authorized Pawn Brokers & Gold Loan Bankers",
+    "phone": "+91 44 2434 5678, +91 98401 12233",
+    "email": "operations@pledge360.in",
+    "upi_id": "srimurugangold@upi",
+    "address": "No. 45, Bazaar Road, T. Nagar, Chennai - 600017",
+    "receipt_printer_type": "laser_a4",
+    "auto_barcode_prefix": "PKT",
+    "enable_photo_mandatory": 1,
+    "multi_language": {
+      "default_language": "en",
+      "enabled_languages": [
+        "en",
+        "ta",
+        "hi",
+        "te",
+        "kn",
+        "ml"
+      ],
+      "enable_google_translate_print": true
+    },
+    "prefix_settings": {
+      "customer_prefix": "CUST",
+      "pledge_prefix": "PKT",
+      "repledge_prefix": "RPL",
+      "receipt_prefix": "RCP",
+      "voucher_prefix": "VCH",
+      "staff_prefix": "STF"
+    },
+    "telephony": {
+      "provider": "exotel",
+      "account_sid": "",
+      "api_key": "",
+      "api_token": "",
+      "caller_id": "+91 44 2434 5678",
+      "default_language": "ta-IN",
+      "enabled": false
+    },
+    "pledge_print_design": {
+      "header_title": "PLEDGE TICKET & GOLD APPRAISAL CONTRACT",
+      "sub_title": "Authorized Pawn Brokers & Gold Loan Bankers",
+      "print_layout": "dual_copy",
+      "paper_size": "a4",
+      "show_company_logo": true,
+      "show_branch_details": true,
+      "show_license_gst": true,
+      "show_loan_date": true,
+      "show_due_date": true,
+      "show_doc_appraisal_fees": true,
+      "show_interest_method": true,
+      "show_emi_breakdown": true,
+      "show_damage_condition": true,
+      "show_scale_badge": true,
+      "show_customer_photo": true,
+      "show_jewel_photo": true,
+      "show_customer_signature": true,
+      "show_authorized_signature": true,
+      "show_qr_code": true,
+      "show_barcode": true,
+      "show_terms": true,
+      "terms_text": "1. The borrower affirms unencumbered legal ownership of all pledged jewellery. 2. Interest and repayment shall be settled according to the selected scheme and terms. 3. Overdue notices will be served after the statutory grace period before any public auction procedure."
+    },
+    "backup_history": []
+  },
+  "geo_locations": {
+    "states": [
+      {
+        "id": "TN",
+        "name": "Tamil Nadu",
+        "code": "TN"
+      },
+      {
+        "id": "KA",
+        "name": "Karnataka",
+        "code": "KA"
+      },
+      {
+        "id": "KL",
+        "name": "Kerala",
+        "code": "KL"
+      },
+      {
+        "id": "AP",
+        "name": "Andhra Pradesh",
+        "code": "AP"
+      },
+      {
+        "id": "TS",
+        "name": "Telangana",
+        "code": "TS"
+      }
+    ],
+    "districts": [
+      {
+        "id": "TN-CHN",
+        "state_id": "TN",
+        "state_name": "Tamil Nadu",
+        "name": "Chennai"
+      },
+      {
+        "id": "TN-CGL",
+        "state_id": "TN",
+        "state_name": "Tamil Nadu",
+        "name": "Chengalpattu"
+      },
+      {
+        "id": "TN-KCH",
+        "state_id": "TN",
+        "state_name": "Tamil Nadu",
+        "name": "Kanchipuram"
+      },
+      {
+        "id": "TN-CBE",
+        "state_id": "TN",
+        "state_name": "Tamil Nadu",
+        "name": "Coimbatore"
+      },
+      {
+        "id": "TN-MDU",
+        "state_id": "TN",
+        "state_name": "Tamil Nadu",
+        "name": "Madurai"
+      },
+      {
+        "id": "TN-SLM",
+        "state_id": "TN",
+        "state_name": "Tamil Nadu",
+        "name": "Salem"
+      },
+      {
+        "id": "TN-TRY",
+        "state_id": "TN",
+        "state_name": "Tamil Nadu",
+        "name": "Tiruchirappalli"
+      },
+      {
+        "id": "TN-TVR",
+        "state_id": "TN",
+        "state_name": "Tamil Nadu",
+        "name": "Tiruvallur"
+      },
+      {
+        "id": "TN-VLR",
+        "state_id": "TN",
+        "state_name": "Tamil Nadu",
+        "name": "Vellore"
+      },
+      {
+        "id": "TN-TNJ",
+        "state_id": "TN",
+        "state_name": "Tamil Nadu",
+        "name": "Thanjavur"
+      },
+      {
+        "id": "KA-BLR",
+        "state_id": "KA",
+        "state_name": "Karnataka",
+        "name": "Bengaluru Urban"
+      },
+      {
+        "id": "KL-EKM",
+        "state_id": "KL",
+        "state_name": "Kerala",
+        "name": "Ernakulam"
+      },
+      {
+        "id": "AP-VSP",
+        "state_id": "AP",
+        "state_name": "Andhra Pradesh",
+        "name": "Visakhapatnam"
+      },
+      {
+        "id": "TS-HYD",
+        "state_id": "TS",
+        "state_name": "Telangana",
+        "name": "Hyderabad"
+      }
+    ],
+    "cities": [
+      {
+        "id": "CITY-CHN",
+        "district_id": "TN-CHN",
+        "state_id": "TN",
+        "name": "Chennai"
+      },
+      {
+        "id": "CITY-TBM",
+        "district_id": "TN-CGL",
+        "state_id": "TN",
+        "name": "Tambaram"
+      },
+      {
+        "id": "CITY-CGL",
+        "district_id": "TN-CGL",
+        "state_id": "TN",
+        "name": "Chengalpattu"
+      },
+      {
+        "id": "CITY-KCH",
+        "district_id": "TN-KCH",
+        "state_id": "TN",
+        "name": "Kanchipuram"
+      },
+      {
+        "id": "CITY-CBE",
+        "district_id": "TN-CBE",
+        "state_id": "TN",
+        "name": "Coimbatore"
+      },
+      {
+        "id": "CITY-MDU",
+        "district_id": "TN-MDU",
+        "state_id": "TN",
+        "name": "Madurai"
+      },
+      {
+        "id": "CITY-SLM",
+        "district_id": "TN-SLM",
+        "state_id": "TN",
+        "name": "Salem"
+      },
+      {
+        "id": "CITY-TRY",
+        "district_id": "TN-TRY",
+        "state_id": "TN",
+        "name": "Trichy"
+      },
+      {
+        "id": "CITY-BLR",
+        "district_id": "KA-BLR",
+        "state_id": "KA",
+        "name": "Bengaluru"
+      },
+      {
+        "id": "CITY-KOC",
+        "district_id": "KL-EKM",
+        "state_id": "KL",
+        "name": "Kochi"
+      },
+      {
+        "id": "CITY-VSP",
+        "district_id": "AP-VSP",
+        "state_id": "AP",
+        "name": "Visakhapatnam"
+      },
+      {
+        "id": "CITY-HYD",
+        "district_id": "TS-HYD",
+        "state_id": "TS",
+        "name": "Hyderabad"
+      }
+    ],
+    "taluks": [
+      {
+        "id": "TLK-MAM",
+        "city_id": "CITY-CHN",
+        "district_id": "TN-CHN",
+        "state_id": "TN",
+        "name": "Mambalam"
+      },
+      {
+        "id": "TLK-GDY",
+        "city_id": "CITY-CHN",
+        "district_id": "TN-CHN",
+        "state_id": "TN",
+        "name": "Guindy"
+      },
+      {
+        "id": "TLK-MYL",
+        "city_id": "CITY-CHN",
+        "district_id": "TN-CHN",
+        "state_id": "TN",
+        "name": "Mylapore"
+      },
+      {
+        "id": "TLK-EGM",
+        "city_id": "CITY-CHN",
+        "district_id": "TN-CHN",
+        "state_id": "TN",
+        "name": "Egmore"
+      },
+      {
+        "id": "TLK-VEL",
+        "city_id": "CITY-CHN",
+        "district_id": "TN-CHN",
+        "state_id": "TN",
+        "name": "Velachery"
+      },
+      {
+        "id": "TLK-AMN",
+        "city_id": "CITY-CHN",
+        "district_id": "TN-CHN",
+        "state_id": "TN",
+        "name": "Aminjikarai"
+      },
+      {
+        "id": "TLK-PBR",
+        "city_id": "CITY-CHN",
+        "district_id": "TN-CHN",
+        "state_id": "TN",
+        "name": "Perambur"
+      },
+      {
+        "id": "TLK-TND",
+        "city_id": "CITY-CHN",
+        "district_id": "TN-CHN",
+        "state_id": "TN",
+        "name": "Tondiarpet"
+      },
+      {
+        "id": "TLK-TBM",
+        "city_id": "CITY-TBM",
+        "district_id": "TN-CGL",
+        "state_id": "TN",
+        "name": "Tambaram"
+      },
+      {
+        "id": "TLK-PLV",
+        "city_id": "CITY-TBM",
+        "district_id": "TN-CGL",
+        "state_id": "TN",
+        "name": "Pallavaram"
+      },
+      {
+        "id": "TLK-VND",
+        "city_id": "CITY-TBM",
+        "district_id": "TN-CGL",
+        "state_id": "TN",
+        "name": "Vandalur"
+      },
+      {
+        "id": "TLK-CGL",
+        "city_id": "CITY-CGL",
+        "district_id": "TN-CGL",
+        "state_id": "TN",
+        "name": "Chengalpattu"
+      },
+      {
+        "id": "TLK-THP",
+        "city_id": "CITY-CGL",
+        "district_id": "TN-CGL",
+        "state_id": "TN",
+        "name": "Thiruporur"
+      },
+      {
+        "id": "TLK-KCH",
+        "city_id": "CITY-KCH",
+        "district_id": "TN-KCH",
+        "state_id": "TN",
+        "name": "Kanchipuram"
+      },
+      {
+        "id": "TLK-WAL",
+        "city_id": "CITY-KCH",
+        "district_id": "TN-KCH",
+        "state_id": "TN",
+        "name": "Walajabad"
+      },
+      {
+        "id": "TLK-CBN",
+        "city_id": "CITY-CBE",
+        "district_id": "TN-CBE",
+        "state_id": "TN",
+        "name": "Coimbatore North"
+      },
+      {
+        "id": "TLK-CBS",
+        "city_id": "CITY-CBE",
+        "district_id": "TN-CBE",
+        "state_id": "TN",
+        "name": "Coimbatore South"
+      },
+      {
+        "id": "TLK-POL",
+        "city_id": "CITY-CBE",
+        "district_id": "TN-CBE",
+        "state_id": "TN",
+        "name": "Pollachi"
+      },
+      {
+        "id": "TLK-MDN",
+        "city_id": "CITY-MDU",
+        "district_id": "TN-MDU",
+        "state_id": "TN",
+        "name": "Madurai North"
+      },
+      {
+        "id": "TLK-MDS",
+        "city_id": "CITY-MDU",
+        "district_id": "TN-MDU",
+        "state_id": "TN",
+        "name": "Madurai South"
+      },
+      {
+        "id": "TLK-SLM",
+        "city_id": "CITY-SLM",
+        "district_id": "TN-SLM",
+        "state_id": "TN",
+        "name": "Salem"
+      },
+      {
+        "id": "TLK-ATT",
+        "city_id": "CITY-SLM",
+        "district_id": "TN-SLM",
+        "state_id": "TN",
+        "name": "Attur"
+      },
+      {
+        "id": "TLK-TRE",
+        "city_id": "CITY-TRY",
+        "district_id": "TN-TRY",
+        "state_id": "TN",
+        "name": "Trichy East"
+      },
+      {
+        "id": "TLK-TRW",
+        "city_id": "CITY-TRY",
+        "district_id": "TN-TRY",
+        "state_id": "TN",
+        "name": "Trichy West"
+      },
+      {
+        "id": "TLK-SRG",
+        "city_id": "CITY-TRY",
+        "district_id": "TN-TRY",
+        "state_id": "TN",
+        "name": "Srirangam"
+      },
+      {
+        "id": "TLK-BLS",
+        "city_id": "CITY-BLR",
+        "district_id": "KA-BLR",
+        "state_id": "KA",
+        "name": "Bengaluru South"
+      },
+      {
+        "id": "TLK-KOC",
+        "city_id": "CITY-KOC",
+        "district_id": "KL-EKM",
+        "state_id": "KL",
+        "name": "Kochi"
+      },
+      {
+        "id": "TLK-VSP",
+        "city_id": "CITY-VSP",
+        "district_id": "AP-VSP",
+        "state_id": "AP",
+        "name": "Visakhapatnam Urban"
+      },
+      {
+        "id": "TLK-HYD",
+        "city_id": "CITY-HYD",
+        "district_id": "TS-HYD",
+        "state_id": "TS",
+        "name": "Secunderabad"
+      }
+    ]
+  },
+  "ledgers": [
+    {
+      "id": 1,
+      "company_id": 1,
+      "company_name": "Sri Murugan Gold Finance",
+      "code": "LED-1001",
+      "name": "Cash in Hand (Safe Vault)",
+      "group": "Current Assets",
+      "type": "Asset",
+      "opening_balance": 0,
+      "current_balance": 0
+    },
+    {
+      "id": 2,
+      "company_id": 1,
+      "company_name": "Sri Murugan Gold Finance",
+      "code": "LED-1002",
+      "name": "Gold Loan Principal Advance",
+      "group": "Loans & Advances",
+      "type": "Asset",
+      "opening_balance": 0,
+      "current_balance": 0
+    },
+    {
+      "id": 3,
+      "company_id": 1,
+      "company_name": "Sri Murugan Gold Finance",
+      "code": "LED-1003",
+      "name": "Indian Bank Current A/c",
+      "group": "Bank Accounts",
+      "type": "Asset",
+      "opening_balance": 0,
+      "current_balance": 0
+    },
+    {
+      "id": 4,
+      "company_id": 1,
+      "company_name": "Sri Murugan Gold Finance",
+      "code": "LED-2001",
+      "name": "Bank Refinance Repledge Borrowing",
+      "group": "Secured Loans",
+      "type": "Liability",
+      "opening_balance": 0,
+      "current_balance": 0
+    },
+    {
+      "id": 5,
+      "company_id": 1,
+      "company_name": "Sri Murugan Gold Finance",
+      "code": "LED-3001",
+      "name": "Gold Loan Interest Yield Income",
+      "group": "Direct Incomes",
+      "type": "Income",
+      "opening_balance": 0,
+      "current_balance": 0
+    },
+    {
+      "id": 6,
+      "company_id": 1,
+      "company_name": "Sri Murugan Gold Finance",
+      "code": "LED-3002",
+      "name": "Appraisal & Processing Fee",
+      "group": "Indirect Incomes",
+      "type": "Income",
+      "opening_balance": 0,
+      "current_balance": 0
+    },
+    {
+      "id": 7,
+      "company_id": 1,
+      "company_name": "Sri Murugan Gold Finance",
+      "code": "LED-4001",
+      "name": "Associate Bank Refinance Interest Expense",
+      "group": "Direct Expenses",
+      "type": "Expense",
+      "opening_balance": 0,
+      "current_balance": 0
+    },
+    {
+      "id": 8,
+      "company_id": 1,
+      "company_name": "Sri Murugan Gold Finance",
+      "code": "LED-4002",
+      "name": "Vault Security & Insurance Expense",
+      "group": "Administrative Expenses",
+      "type": "Expense",
+      "opening_balance": 0,
+      "current_balance": 0
+    },
+    {
+      "id": 9,
+      "company_id": 2,
+      "company_name": "Murugan Bankers & Jewellers",
+      "code": "LED-2001B",
+      "name": "Cash in Hand (MBJ Counter)",
+      "group": "Current Assets",
+      "type": "Asset",
+      "opening_balance": 0,
+      "current_balance": 0
+    },
+    {
+      "id": 10,
+      "company_id": 2,
+      "company_name": "Murugan Bankers & Jewellers",
+      "code": "LED-2002B",
+      "name": "Gold Loan Principal Advance (MBJ)",
+      "group": "Loans & Advances",
+      "type": "Asset",
+      "opening_balance": 0,
+      "current_balance": 0
+    },
+    {
+      "id": 11,
+      "company_id": 2,
+      "company_name": "Murugan Bankers & Jewellers",
+      "code": "LED-2003B",
+      "name": "Canara Bank Current A/c (MBJ)",
+      "group": "Bank Accounts",
+      "type": "Asset",
+      "opening_balance": 0,
+      "current_balance": 0
+    },
+    {
+      "id": 12,
+      "company_id": 2,
+      "company_name": "Murugan Bankers & Jewellers",
+      "code": "LED-2004B",
+      "name": "Bank Refinance Borrowing (MBJ)",
+      "group": "Secured Loans",
+      "type": "Liability",
+      "opening_balance": 0,
+      "current_balance": 0
+    },
+    {
+      "id": 13,
+      "company_id": 2,
+      "company_name": "Murugan Bankers & Jewellers",
+      "code": "LED-3001B",
+      "name": "Gold Loan Interest Income (MBJ)",
+      "group": "Direct Incomes",
+      "type": "Income",
+      "opening_balance": 0,
+      "current_balance": 0
+    },
+    {
+      "id": 14,
+      "company_id": 2,
+      "company_name": "Murugan Bankers & Jewellers",
+      "code": "LED-4001B",
+      "name": "Bank Refinance Interest Expense (MBJ)",
+      "group": "Direct Expenses",
+      "type": "Expense",
+      "opening_balance": 0,
+      "current_balance": 0
+    }
+  ],
+  "vouchers": [],
+  "accounts": [
+    {
+      "id": 1,
+      "company_id": 1,
+      "voucher_no": "VCH-2026-001",
+      "voucher_date": "2026-10-10",
+      "account_head": "Interest Received",
+      "transaction_type": "receipt",
+      "amount": 3300,
+      "payment_mode": "upi",
+      "reference_type": "repayment",
+      "reference_id": 1,
+      "narration": "Monthly interest collected for PKT-2026-0041",
+      "balance": 0,
+      "current_balance": 0
+    },
+    {
+      "id": 2,
+      "company_id": 2,
+      "voucher_no": "MVCH-2026-002",
+      "voucher_date": "2026-10-01",
+      "account_head": "Gold Loan Principal Disbursed",
+      "transaction_type": "payment",
+      "amount": 115000,
+      "payment_mode": "cash",
+      "reference_type": "pledge",
+      "reference_id": 3,
+      "narration": "Loan disbursement for PKT-2026-0043",
+      "balance": 0,
+      "current_balance": 0
+    },
+    {
+      "id": 3,
+      "company_id": 2,
+      "voucher_no": "MVCH-2026-003",
+      "voucher_date": "2026-09-18",
+      "account_head": "Bank Repledge Capital Inflow",
+      "transaction_type": "receipt",
+      "amount": 320000,
+      "payment_mode": "bank",
+      "reference_type": "repledge",
+      "reference_id": 1,
+      "narration": "Refinance sanction from Indian Bank for PKT-2026-0042",
+      "balance": 0,
+      "current_balance": 0
+    }
+  ],
+  "customers": [],
+  "pledges": [],
+  "repledges": [],
+  "repayments": [],
+  "vaultLockers": [
+    {
+      "id": 1,
+      "locker_code": "Vault-A / Shelf-1",
+      "zone": "Strongroom A",
+      "custodian": "R. Srinivasan",
+      "capacity_grams": 500,
+      "security_grade": "Godrej Defender Plus"
+    },
+    {
+      "id": 2,
+      "locker_code": "Vault-A / Shelf-2 / Box-14",
+      "zone": "Strongroom A",
+      "custodian": "R. Srinivasan",
+      "capacity_grams": 500,
+      "security_grade": "Godrej Defender Plus"
+    },
+    {
+      "id": 3,
+      "locker_code": "Vault-B / Shelf-1 / Box-08",
+      "zone": "Strongroom B",
+      "custodian": "K. Priya",
+      "capacity_grams": 400,
+      "security_grade": "Dual-Key Safe"
+    },
+    {
+      "id": 4,
+      "locker_code": "Vault-B / Shelf-2",
+      "zone": "Strongroom B",
+      "custodian": "K. Priya",
+      "capacity_grams": 400,
+      "security_grade": "Dual-Key Safe"
+    },
+    {
+      "id": 5,
+      "locker_code": "High-Value Safe-C",
+      "zone": "VIP Strongroom",
+      "custodian": "R. Srinivasan",
+      "capacity_grams": 1000,
+      "security_grade": "Biometric Class-BB"
+    }
+  ],
+  "vaultAuditState": {
+    "lastAuditDate": null,
+    "status": "pending",
+    "verifiedPackets": 0,
+    "totalPackets": 0
+  },
+  "vaultAuditHistory": [],
+  "auctions": [],
+  "dayClosings": [],
+  "branchCashBalances": {},
+  "branchBankBalances": {},
+  "branchTransfers": [],
+  "voiceCallLogs": [],
+  "syncIdempotency": {}
+}

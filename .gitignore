@@ -1,0 +1,11 @@
+.env
+.env.*
+node_modules/
+dist/
+.DS_Store
+*.log
+android/.gradle/
+flutter_app/.dart_tool/
+flutter_app/build/
+flutter_customer_app/.dart_tool/
+flutter_customer_app/build/

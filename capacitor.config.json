@@ -1,0 +1,11 @@
+{
+  "appId": "com.MRT Gold.admin",
+  "appName": "MRT Gold Admin",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "url": "https://MRT Gold.harixtechsolutions.com",
+    "androidScheme": "https",
+    "cleartext": false
+  }
+}

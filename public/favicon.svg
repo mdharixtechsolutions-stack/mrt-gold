@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="p360GoldBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#B45309" />
+    </linearGradient>
+    <linearGradient id="p360Navy" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#p360GoldBg)" />
+  <rect x="6" y="6" width="52" height="52" rx="12" fill="url(#p360Navy)" />
+  <circle cx="32" cy="32" r="18" fill="url(#p360GoldBg)" />
+  <circle cx="32" cy="32" r="13.5" fill="none" stroke="#0F172A" stroke-width="2" opacity="0.25" />
+  <path d="M27 22H34.5C38.5 22 41 24.3 41 27.8C41 31.3 38.5 33.6 34.5 33.6H30.8V42H27V22ZM30.8 30.3H34.2C36.1 30.3 37.2 29.4 37.2 27.8C37.2 26.2 36.1 25.3 34.2 25.3H30.8V30.3Z" fill="#0F172A" />
+</svg>

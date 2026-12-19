@@ -1,0 +1,16 @@
+{
+  "name": "MRT Gold-backend",
+  "version": "1.0.0",
+  "description": "MRT Gold Gold Finance & Pawn Broker ERP Backend",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0"
+  }
+}
