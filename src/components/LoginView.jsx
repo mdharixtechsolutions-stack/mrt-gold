@@ -63,7 +63,7 @@ function MRTGoldLogo() {
         </svg>
 
         <span className="text-[28px] font-black tracking-tight text-[#071738] leading-none">
-          PLEDGE<span className="bg-gradient-to-r from-[#D4A017] via-[#C49010] to-[#8C6207] bg-clip-text text-transparent">360</span>
+          MRT <span className="bg-gradient-to-r from-[#D4A017] via-[#C49010] to-[#8C6207] bg-clip-text text-transparent">GOLD</span>
         </span>
       </div>
 
@@ -311,7 +311,7 @@ export default function LoginView({ onLoginSuccess, statusNotice = '' }) {
                 </div>
                 <div>
                   <span className="text-lg font-bold tracking-tight text-[#1C1917] block leading-none">
-                    PLEDGE<span className="text-[#B8934A]">360</span>
+                    MRT <span className="text-[#B8934A]">GOLD</span>
                   </span>
                   <span className="text-[10px] font-semibold uppercase tracking-widest text-[#78716C]">
                     Gold Finance CRM

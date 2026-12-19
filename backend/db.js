@@ -212,35 +212,7 @@ const store = {
       in_charge: 'R. Srinivasan',
       vault_capacity_kg: 50.00,
       is_active: 1
-    },
-    {
-      id: 2,
-      location_code: 'LOC-ANN-02',
-      location_name: 'Anna Nagar Vault Hub',
-      location_type: 'vault_warehouse',
-      address: 'Plot 12, 2nd Avenue, Anna Nagar West',
-      city: 'Chennai',
-      state: 'Tamil Nadu',
-      pincode: '600040',
-      phone: '+91 44 2626 9911',
-      in_charge: 'K. Priya',
-      vault_capacity_kg: 100.00,
-      is_active: 1
-    },
-    {
-      id: 3,
-      location_code: 'LOC-TBM-03',
-      location_name: 'Tambaram Gateway Branch',
-      location_type: 'branch',
-      address: '28, GST Road, Tambaram Sanatorium',
-      city: 'Chennai',
-      state: 'Tamil Nadu',
-      pincode: '600045',
-      phone: '+91 44 2226 4433',
-      in_charge: 'S. Chandran',
-      vault_capacity_kg: 40.00,
-      is_active: 1
-    },
+    },,
     {
       id: 4,
       location_code: 'LOC-VEL-04',
