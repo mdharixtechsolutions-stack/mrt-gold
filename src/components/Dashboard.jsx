@@ -403,6 +403,10 @@ export default function Dashboard({
         </button>
       </div>
 
+      {activeTab === 'gold-savings' ? (
+        <GoldSavingsView customers={customers} />
+      ) : (
+        <>
       {/* Top 4 Executive Summary Cards (2x2 on Mobile App, 4-col on Desktop) */}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         <button
@@ -1019,6 +1023,8 @@ export default function Dashboard({
           </div>
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 }
