@@ -301,12 +301,22 @@ export default function Dashboard({
           </p>
         </div>
 
-        {/* Top Switcher */}
-        <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-          <button type="button" onClick={() => onNavigate && onNavigate('dashboard')} className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-700 text-white shadow-xs">Pledge Dashboard</button>
-          <button type="button" onClick={() => onNavigate && onNavigate('gold_savings')} className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white">Gold Saving</button>
-          <button type="button" onClick={() => onNavigate && onNavigate('gold_purchase')} className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white">PO / Purchases</button>
-          <button type="button" onClick={() => onNavigate && onNavigate('gold_sales')} className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white">Sales Dashboard</button>
+        {/* Top Pill Slider */}
+        <div className="inline-flex items-center bg-white p-1.5 rounded-full border border-slate-200 shadow-sm">
+          <button
+            type="button"
+            onClick={() => onNavigate && onNavigate('dashboard')}
+            className="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md transition-all cursor-pointer"
+          >
+            Main Dashboard
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate && onNavigate('gold_savings')}
+            className="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer"
+          >
+            Gold Savings Dashboard
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
