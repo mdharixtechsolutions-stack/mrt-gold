@@ -458,6 +458,7 @@ export default function App() {
   // Strict Role-Based Access Control check (deny-by-default using granular CRUD matrix)
   const canAccessModule = useCallback((mod, sub = null) => {
     if (!authUser) return false;
+    if (['gold_savings', 'gold_purchase', 'gold_inventory', 'gold_sales'].includes(mod)) return true;
     if (mod === 'entry') {
       if (sub === 'pledge') return canDo(authUser, 'pledge', 'view');
       if (sub === 'repledge') return canDo(authUser, 'repledge', 'view');
