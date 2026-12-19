@@ -10,7 +10,8 @@ const EMPTY_ITEM = {
   lessWeight: '0',
   netWeight: '',
   ratePerGram: '7200',
-  makingCost: '0'
+  makingCost: '0',
+  imageUrl: ''
 };
 
 export default function GoldPurchaseView({ onRefresh }) {
@@ -224,6 +225,21 @@ export default function GoldPurchaseView({ onRefresh }) {
               <input type="number" required placeholder="Rate/g ₹" value={item.ratePerGram} onChange={(e) => updateItem(idx, 'ratePerGram', e.target.value)} className="px-2 py-1.5 border rounded text-xs" />
               <div className="flex items-center gap-1">
                 <input type="number" placeholder="Making ₹" value={item.makingCost} onChange={(e) => updateItem(idx, 'makingCost', e.target.value)} className="px-2 py-1.5 border rounded text-xs w-full" />
+                <label className="px-2 py-1.5 bg-white border rounded text-[11px] cursor-pointer shrink-0" title="Upload Product Image">
+                  📷
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      const reader = new FileReader();
+                      reader.onload = () => updateItem(idx, 'imageUrl', reader.result);
+                      reader.readAsDataURL(file);
+                    }}
+                  />
+                </label>
                 {items.length > 1 && (
                   <button type="button" onClick={() => setItems(items.filter((_, i) => i !== idx))} className="p-1.5 text-red-600 hover:bg-red-50 rounded">
                     <Trash2 className="w-3.5 h-3.5" />
