@@ -214,12 +214,14 @@ router.get('/purchases', (req, res) => {
 router.post('/purchases', async (req, res, next) => {
   try {
     const {
+      supplierId = null,
       supplierName,
       supplierPhone = '',
       supplierGstin = '',
       invoiceNo = '',
       purchaseDate,
       paymentMode = 'BANK',
+      paidAmount = null,
       gstPercent = 3,
       items = []
     } = req.body;
@@ -276,6 +278,20 @@ router.post('/purchases', async (req, res, next) => {
 
       const gstAmount = Number(((subTotal * Number(gstPercent || 0)) / 100).toFixed(2));
       const grandTotal = Number((subTotal + gstAmount).toFixed(2));
+      const modeUpper = String(paymentMode).toUpperCase();
+      const paid = paidAmount !== null && paidAmount !== undefined && paidAmount !== ''
+        ? Math.min(grandTotal, Math.max(0, Number(paidAmount)))
+        : (modeUpper === 'CREDIT' ? 0 : grandTotal);
+      const balance = Number(Math.max(0, grandTotal - paid).toFixed(2));
+
+      if (balance > 0) {
+        const sup = (store.gold_suppliers || []).find(
+          (s) => (supplierId && String(s.id) === String(supplierId)) || String(s.name).toLowerCase() === String(supplierName).trim().toLowerCase()
+        );
+        if (sup) {
+          sup.payable_balance = Number(sup.payable_balance ?? sup.opening_balance ?? 0) + balance;
+        }
+      }
 
       const purchase = {
         id: Date.now(),
@@ -292,6 +308,8 @@ router.post('/purchases', async (req, res, next) => {
         gst_percent: Number(gstPercent || 0),
         gst_amount: gstAmount,
         grand_total: grandTotal,
+        paid_amount: paid,
+        balance_amount: balance,
         items: createdItems,
         created_by: req.user?.username || 'Admin',
         created_at: new Date().toISOString()
@@ -380,6 +398,8 @@ router.post('/sales', async (req, res, next) => {
       customerPhone = '',
       saleDate,
       paymentMode = 'CASH',
+      cashAmount = 0,
+      bankAmount = 0,
       gstPercent = 3,
       discountAmount = 0,
       savingsEnrollmentId = null,
@@ -458,6 +478,8 @@ router.post('/sales', async (req, res, next) => {
         gst_percent: Number(gstPercent || 0),
         gst_amount: gstAmount,
         grand_total: grandTotal,
+        paid_amount: paid,
+        balance_amount: balance,
         savings_enrollment_id: savingsEnrollmentId,
         savings_redeemed_amount: savingsUsed,
         net_payable: netPayable,
@@ -470,18 +492,51 @@ router.post('/sales', async (req, res, next) => {
 
       const debitAcc = String(paymentMode).toUpperCase() === 'CASH' ? 'Cash A/c' : 'Bank A/c';
       if (netPayable > 0) {
-        postDoubleEntry(store, {
-          date: today,
-          voucherNo: invoiceNo,
-          debitAccount: debitAcc,
-          creditAccount: 'New Gold Sales Revenue A/c',
-          amount: Math.max(0, netPayable - gstAmount),
-          narration: `New Gold Sale ${invoiceNo} to ${sale.customer_name}`,
-          refType: 'NEW_GOLD_SALE',
-          refId: sale.id,
-          paymentMode,
-          user: req.user?.username || 'Admin'
-        });
+        if (String(paymentMode).toUpperCase() === 'SPLIT') {
+          const cAmt = Number(cashAmount || 0);
+          const bAmt = Number(bankAmount || 0);
+          if (cAmt > 0) {
+            postDoubleEntry(store, {
+              date: today,
+              voucherNo: invoiceNo,
+              debitAccount: 'Cash A/c',
+              creditAccount: 'New Gold Sales Revenue A/c',
+              amount: cAmt,
+              narration: `New Gold Sale ${invoiceNo} (Cash split) to ${sale.customer_name}`,
+              refType: 'NEW_GOLD_SALE',
+              refId: sale.id,
+              paymentMode: 'CASH',
+              user: req.user?.username || 'Admin'
+            });
+          }
+          if (bAmt > 0) {
+            postDoubleEntry(store, {
+              date: today,
+              voucherNo: invoiceNo,
+              debitAccount: 'Bank A/c',
+              creditAccount: 'New Gold Sales Revenue A/c',
+              amount: bAmt,
+              narration: `New Gold Sale ${invoiceNo} (Bank split) to ${sale.customer_name}`,
+              refType: 'NEW_GOLD_SALE',
+              refId: sale.id,
+              paymentMode: 'BANK',
+              user: req.user?.username || 'Admin'
+            });
+          }
+        } else {
+          postDoubleEntry(store, {
+            date: today,
+            voucherNo: invoiceNo,
+            debitAccount: debitAcc,
+            creditAccount: 'New Gold Sales Revenue A/c',
+            amount: Math.max(0, netPayable - gstAmount),
+            narration: `New Gold Sale ${invoiceNo} to ${sale.customer_name}`,
+            refType: 'NEW_GOLD_SALE',
+            refId: sale.id,
+            paymentMode,
+            user: req.user?.username || 'Admin'
+          });
+        }
       }
 
       if (gstAmount > 0) {

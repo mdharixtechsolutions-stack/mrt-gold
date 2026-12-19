@@ -18,6 +18,8 @@ export default function GoldSalesView({ customers = [], onRefresh }) {
     customerName: 'Walk-in Customer',
     customerPhone: '',
     paymentMode: 'CASH',
+    cashAmount: '',
+    bankAmount: '',
     gstPercent: 3,
     discountAmount: 0
   });
@@ -221,8 +223,15 @@ export default function GoldSalesView({ customers = [], onRefresh }) {
           <select value={form.paymentMode} onChange={(e) => setForm({ ...form, paymentMode: e.target.value })} className="px-3 py-2 border rounded-lg text-sm">
             <option value="CASH">Cash</option>
             <option value="BANK">Bank / UPI / Card</option>
+            <option value="SPLIT">Split (Cash + Bank)</option>
           </select>
         </div>
+        {form.paymentMode === 'SPLIT' && (
+          <div className="grid grid-cols-2 gap-3 bg-blue-50 p-3 rounded-lg">
+            <input type="number" placeholder="Cash Amount ₹" value={form.cashAmount} onChange={(e) => setForm({ ...form, cashAmount: e.target.value })} className="px-3 py-2 border rounded-lg text-sm bg-white" />
+            <input type="number" placeholder="Bank / UPI Amount ₹" value={form.bankAmount} onChange={(e) => setForm({ ...form, bankAmount: e.target.value })} className="px-3 py-2 border rounded-lg text-sm bg-white" />
+          </div>
+        )}
 
         <div className="flex flex-wrap gap-2">
           <input

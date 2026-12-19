@@ -30,6 +30,7 @@ export default function GoldPurchaseView({ onRefresh }) {
     supplierPhone: '',
     supplierGstin: '',
     paymentMode: 'BANK',
+    paidAmount: '',
     gstPercent: 3
   });
   const [items, setItems] = useState([{ ...EMPTY_ITEM }]);
@@ -85,7 +86,11 @@ export default function GoldPurchaseView({ onRefresh }) {
     setError('');
     setSuccessMsg('');
     try {
-      const res = await api.post('/gold-trade/purchases', { ...form, items });
+      const res = await api.post('/gold-trade/purchases', {
+        ...form,
+        supplierId: selectedSupplier?.id || null,
+        items
+      });
       const created = res.data?.inventoryItems || [];
       setTagItems(created);
       setSuccessMsg(`New Gold Purchase saved! ${created.length} item(s) added to Inventory.`);
@@ -183,7 +188,9 @@ export default function GoldPurchaseView({ onRefresh }) {
           <select value={form.paymentMode} onChange={(e) => setForm({ ...form, paymentMode: e.target.value })} className="px-3 py-2 border rounded-lg text-sm">
             <option value="BANK">Bank / RTGS</option>
             <option value="CASH">Cash</option>
+            <option value="CREDIT">Credit (Pay Later)</option>
           </select>
+          <input type="number" placeholder="Paid Amount ₹ (optional)" value={form.paidAmount} onChange={(e) => setForm({ ...form, paidAmount: e.target.value })} className="px-3 py-2 border rounded-lg text-sm" />
           <input type="number" step="0.1" placeholder="GST %" value={form.gstPercent} onChange={(e) => setForm({ ...form, gstPercent: e.target.value })} className="px-3 py-2 border rounded-lg text-sm" />
         </div>
         {selectedSupplier && (
