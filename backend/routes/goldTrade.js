@@ -245,36 +245,50 @@ router.post('/purchases', async (req, res, next) => {
         const net = Number(raw.netWeight || Math.max(0, gross - less));
         const rate = Number(raw.ratePerGram || 0);
         const making = Number(raw.makingCost || 0);
+        const wastage = Number(raw.wastagePercent || 0);
         const itemTotal = Number(raw.totalAmount || (net * rate + making));
 
         subTotal += itemTotal;
         totalNetWeight += net;
 
-        const code = raw.itemCode || `MRTG-${String(Date.now()).slice(-5)}${idx + 1}`;
-        const invItem = {
-          id: Date.now() + idx + 1,
-          item_code: code,
-          barcode: code,
-          item_name: String(raw.itemName || 'New Gold Item').trim(),
-          category: String(raw.category || 'Jewellery').trim(),
-          purity: String(raw.purity || '22K (916)').trim(),
-          gross_weight: gross,
-          less_weight: less,
-          net_weight: net,
-          rate_per_gram: rate,
-          making_cost: making,
-          purchase_value: Number(itemTotal.toFixed(2)),
-          tag_price: Number((itemTotal * 1.08).toFixed(2)),
-          supplier_name: String(supplierName).trim(),
-          purchase_no: purNo,
-          purchase_date: today,
-          gold_type: 'NEW_GOLD',
-          image_url: String(raw.imageUrl || ''),
-          status: 'IN_STOCK',
-          created_at: new Date().toISOString()
-        };
-        store.gold_inventory.unshift(invItem);
-        createdItems.push(invItem);
+        const qtyCount = Math.max(1, Number(raw.qty || 1));
+        const perItemGross = Number((gross / qtyCount).toFixed(3));
+        const perItemLess = Number((less / qtyCount).toFixed(3));
+        const perItemNet = Number((net / qtyCount).toFixed(3));
+        const perItemMaking = Number((making / qtyCount).toFixed(2));
+        const perItemTotal = Number((itemTotal / qtyCount).toFixed(2));
+
+        for (let q = 0; q < qtyCount; q++) {
+          const suffix = `${String(Date.now()).slice(-5)}${idx + 1}${qtyCount > 1 ? `-${q + 1}` : ''}`;
+          const code = (qtyCount === 1 && raw.itemCode) ? raw.itemCode : `MRTG-${suffix}`;
+          const invItem = {
+            id: Date.now() + idx * 100 + q + 1,
+            item_code: code,
+            barcode: code,
+            item_name: String(raw.itemName || 'New Gold Item').trim(),
+            category: String(raw.category || 'Jewellery').trim(),
+            purity: String(raw.purity || '22K (916)').trim(),
+            qty: 1,
+            gross_weight: perItemGross,
+            less_weight: perItemLess,
+            net_weight: perItemNet,
+            rate_per_gram: rate,
+            making_cost: perItemMaking,
+            wastage_percent: wastage,
+            purchase_value: perItemTotal,
+            tag_price: Number((perItemTotal * (1 + (wastage > 0 ? wastage / 100 : 0.08))).toFixed(2)),
+            supplier_id: supplierId || null,
+            supplier_name: String(supplierName).trim(),
+            purchase_no: purNo,
+            purchase_date: today,
+            gold_type: 'NEW_GOLD',
+            image_url: String(raw.imageUrl || ''),
+            status: 'IN_STOCK',
+            created_at: new Date().toISOString()
+          };
+          store.gold_inventory.unshift(invItem);
+          createdItems.push(invItem);
+        }
       });
 
       const gstAmount = Number(((subTotal * Number(gstPercent || 0)) / 100).toFixed(2));
@@ -298,10 +312,11 @@ router.post('/purchases', async (req, res, next) => {
         id: Date.now(),
         purchase_no: purNo,
         purchase_date: today,
+        supplier_id: supplierId || null,
         supplier_name: String(supplierName).trim(),
         supplier_phone: String(supplierPhone || ''),
         supplier_gstin: String(supplierGstin || ''),
-        payment_mode: String(paymentMode).toUpperCase(),
+        payment_mode: modeUpper,
         gold_type: 'NEW_GOLD',
         item_count: createdItems.length,
         total_net_weight: Number(totalNetWeight.toFixed(3)),
@@ -318,33 +333,73 @@ router.post('/purchases', async (req, res, next) => {
 
       store.gold_purchases.unshift(purchase);
 
-      const creditAcc = String(paymentMode).toUpperCase() === 'CASH' ? 'Cash A/c' : 'Bank A/c';
-      postDoubleEntry(store, {
-        date: today,
-        voucherNo: purNo,
-        debitAccount: 'New Gold Inventory A/c',
-        creditAccount: creditAcc,
-        amount: subTotal,
-        narration: `New Gold Purchase (${createdItems.length} items, ${totalNetWeight.toFixed(3)}g) from ${supplierName}`,
-        refType: 'NEW_GOLD_PURCHASE',
-        refId: purchase.id,
-        paymentMode,
-        user: req.user?.username || 'Admin'
-      });
+      const paidCreditAcc = modeUpper === 'CASH' ? 'Cash A/c' : 'Bank A/c';
+      // Debit Inventory + Input GST; Credit Cash/Bank (paid) + Supplier Payable (balance)
+      if (subTotal > 0) {
+        const invPaidPart = Math.min(subTotal, paid);
+        const invCreditPart = Number((subTotal - invPaidPart).toFixed(2));
+        if (invPaidPart > 0) {
+          postDoubleEntry(store, {
+            date: today,
+            voucherNo: purNo,
+            debitAccount: 'New Gold Inventory A/c',
+            creditAccount: paidCreditAcc,
+            amount: invPaidPart,
+            narration: `New Gold Purchase (${createdItems.length} tags, ${totalNetWeight.toFixed(3)}g) from ${supplierName}`,
+            refType: 'NEW_GOLD_PURCHASE',
+            refId: purchase.id,
+            paymentMode: modeUpper,
+            user: req.user?.username || 'Admin'
+          });
+        }
+        if (invCreditPart > 0) {
+          postDoubleEntry(store, {
+            date: today,
+            voucherNo: purNo,
+            debitAccount: 'New Gold Inventory A/c',
+            creditAccount: 'Supplier Payable A/c',
+            amount: invCreditPart,
+            narration: `Credit balance on New Gold Purchase ${purNo} - ${supplierName}`,
+            refType: 'NEW_GOLD_PURCHASE_CREDIT',
+            refId: purchase.id,
+            paymentMode: 'CREDIT',
+            user: req.user?.username || 'Admin'
+          });
+        }
+      }
 
       if (gstAmount > 0) {
-        postDoubleEntry(store, {
-          date: today,
-          voucherNo: purNo,
-          debitAccount: 'Input GST A/c',
-          creditAccount: creditAcc,
-          amount: gstAmount,
-          narration: `Input GST on New Gold Purchase ${purNo}`,
-          refType: 'NEW_GOLD_PURCHASE_GST',
-          refId: purchase.id,
-          paymentMode,
-          user: req.user?.username || 'Admin'
-        });
+        const remainingPaidForGst = Math.max(0, Number((paid - subTotal).toFixed(2)));
+        const gstPaidPart = Math.min(gstAmount, remainingPaidForGst);
+        const gstCreditPart = Number((gstAmount - gstPaidPart).toFixed(2));
+        if (gstPaidPart > 0) {
+          postDoubleEntry(store, {
+            date: today,
+            voucherNo: purNo,
+            debitAccount: 'Input GST A/c',
+            creditAccount: paidCreditAcc,
+            amount: gstPaidPart,
+            narration: `Input GST on New Gold Purchase ${purNo}`,
+            refType: 'NEW_GOLD_PURCHASE_GST',
+            refId: purchase.id,
+            paymentMode: modeUpper,
+            user: req.user?.username || 'Admin'
+          });
+        }
+        if (gstCreditPart > 0) {
+          postDoubleEntry(store, {
+            date: today,
+            voucherNo: purNo,
+            debitAccount: 'Input GST A/c',
+            creditAccount: 'Supplier Payable A/c',
+            amount: gstCreditPart,
+            narration: `Input GST (Credit) on New Gold Purchase ${purNo} - ${supplierName}`,
+            refType: 'NEW_GOLD_PURCHASE_GST_CREDIT',
+            refId: purchase.id,
+            paymentMode: 'CREDIT',
+            user: req.user?.username || 'Admin'
+          });
+        }
       }
 
       return { purchase, inventoryItems: createdItems };
@@ -466,6 +521,10 @@ router.post('/sales', async (req, res, next) => {
       const savingsUsed = Math.min(grandTotal, Number(savingsRedeemedAmount || 0));
       const oldGoldDed = Math.min(Math.max(0, grandTotal - savingsUsed), Number(oldGoldValue || 0));
       const netPayable = Number(Math.max(0, grandTotal - savingsUsed - oldGoldDed).toFixed(2));
+      const modeUpper = String(paymentMode).toUpperCase();
+      const splitTotal = Number((Number(cashAmount || 0) + Number(bankAmount || 0)).toFixed(2));
+      const salePaid = modeUpper === 'SPLIT' ? Math.min(netPayable, Math.max(0, splitTotal)) : netPayable;
+      const saleBalance = Number(Math.max(0, netPayable - salePaid).toFixed(2));
 
       const sale = {
         id: Date.now(),
@@ -474,7 +533,9 @@ router.post('/sales', async (req, res, next) => {
         customer_id: customerId,
         customer_name: String(customerName).trim(),
         customer_phone: String(customerPhone || ''),
-        payment_mode: String(paymentMode).toUpperCase(),
+        payment_mode: modeUpper,
+        cash_amount: modeUpper === 'SPLIT' ? Number(cashAmount || 0) : (modeUpper === 'CASH' ? salePaid : 0),
+        bank_amount: modeUpper === 'SPLIT' ? Number(bankAmount || 0) : (modeUpper === 'BANK' ? salePaid : 0),
         item_count: soldItems.length,
         total_net_weight: Number(totalNetWeight.toFixed(3)),
         sub_total: Number(subTotal.toFixed(2)),
@@ -482,8 +543,8 @@ router.post('/sales', async (req, res, next) => {
         gst_percent: Number(gstPercent || 0),
         gst_amount: gstAmount,
         grand_total: grandTotal,
-        paid_amount: paid,
-        balance_amount: balance,
+        paid_amount: salePaid,
+        balance_amount: saleBalance,
         savings_enrollment_id: savingsEnrollmentId,
         savings_redeemed_amount: savingsUsed,
         old_gold_value: oldGoldDed,
@@ -496,9 +557,10 @@ router.post('/sales', async (req, res, next) => {
 
       store.gold_sales.unshift(sale);
 
-      const debitAcc = String(paymentMode).toUpperCase() === 'CASH' ? 'Cash A/c' : 'Bank A/c';
+      const debitAcc = modeUpper === 'CASH' ? 'Cash A/c' : 'Bank A/c';
       if (netPayable > 0) {
-        if (String(paymentMode).toUpperCase() === 'SPLIT') {
+        const revPortion = Math.max(0, Number((netPayable - gstAmount).toFixed(2)));
+        if (modeUpper === 'SPLIT') {
           const cAmt = Number(cashAmount || 0);
           const bAmt = Number(bankAmount || 0);
           if (cAmt > 0) {
@@ -529,20 +591,64 @@ router.post('/sales', async (req, res, next) => {
               user: req.user?.username || 'Admin'
             });
           }
-        } else {
+          if (saleBalance > 0) {
+            postDoubleEntry(store, {
+              date: today,
+              voucherNo: invoiceNo,
+              debitAccount: 'Customer Receivable A/c',
+              creditAccount: 'New Gold Sales Revenue A/c',
+              amount: saleBalance,
+              narration: `Pending balance on New Gold Sale ${invoiceNo} - ${sale.customer_name}`,
+              refType: 'NEW_GOLD_SALE_CREDIT',
+              refId: sale.id,
+              paymentMode: 'CREDIT',
+              user: req.user?.username || 'Admin'
+            });
+          }
+        } else if (revPortion > 0) {
           postDoubleEntry(store, {
             date: today,
             voucherNo: invoiceNo,
             debitAccount: debitAcc,
             creditAccount: 'New Gold Sales Revenue A/c',
-            amount: Math.max(0, netPayable - gstAmount),
+            amount: revPortion,
             narration: `New Gold Sale ${invoiceNo} to ${sale.customer_name}`,
             refType: 'NEW_GOLD_SALE',
             refId: sale.id,
-            paymentMode,
+            paymentMode: modeUpper,
             user: req.user?.username || 'Admin'
           });
         }
+      }
+
+      if (oldGoldDed > 0) {
+        postDoubleEntry(store, {
+          date: today,
+          voucherNo: invoiceNo,
+          debitAccount: 'Old Gold Exchange A/c',
+          creditAccount: 'New Gold Sales Revenue A/c',
+          amount: oldGoldDed,
+          narration: `Old Gold Exchange adjusted against ${invoiceNo} - ${sale.customer_name}`,
+          refType: 'OLD_GOLD_EXCHANGE',
+          refId: sale.id,
+          paymentMode: 'EXCHANGE',
+          user: req.user?.username || 'Admin'
+        });
+      }
+
+      if (savingsUsed > 0) {
+        postDoubleEntry(store, {
+          date: today,
+          voucherNo: invoiceNo,
+          debitAccount: 'Gold Savings Liability A/c',
+          creditAccount: 'New Gold Sales Revenue A/c',
+          amount: savingsUsed,
+          narration: `Gold Savings redeemed against ${invoiceNo} - ${sale.customer_name}`,
+          refType: 'GOLD_SAVINGS_REDEMPTION',
+          refId: sale.id,
+          paymentMode: 'ADJUSTMENT',
+          user: req.user?.username || 'Admin'
+        });
       }
 
       if (gstAmount > 0) {
@@ -555,7 +661,7 @@ router.post('/sales', async (req, res, next) => {
           narration: `Output GST on New Gold Sale ${invoiceNo}`,
           refType: 'NEW_GOLD_SALE_GST',
           refId: sale.id,
-          paymentMode,
+          paymentMode: modeUpper,
           user: req.user?.username || 'Admin'
         });
       }

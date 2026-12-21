@@ -74,8 +74,9 @@ export default function GoldSalesView({ customers = [], onRefresh }) {
         purity: found.purity,
         netWeight: found.net_weight,
         ratePerGram: found.rate_per_gram || 7200,
-        wastagePercent: 8,
-        makingCharges: found.making_cost || 500
+        wastagePercent: Number(found.wastage_percent ?? 8),
+        makingCharges: found.making_cost || 500,
+        imageUrl: found.image_url || ''
       }
     ]);
     setBarcodeInput('');
@@ -165,8 +166,11 @@ export default function GoldSalesView({ customers = [], onRefresh }) {
         <div style="margin-top:8px;" class="right">
           <div>Sub Total: ₹${Number(sale.sub_total).toLocaleString()}</div>
           ${sale.discount_amount > 0 ? `<div>Discount: -₹${Number(sale.discount_amount).toLocaleString()}</div>` : ''}
-          <div>GST (${sale.gst_percent}%): ₹${Number(sale.gst_amount).toLocaleString()}</div>
-          <div class="bold" style="font-size:15px;">Net Payable: ₹${Number(sale.net_payable).toLocaleString()}</div>
+          <div>GST (${sale.gst_percent}%): ₹${Number(sale.gst_amount).toLocaleString('en-IN')}</div>
+          ${Number(sale.old_gold_value || 0) > 0 ? `<div>Old Gold Exchange${sale.old_gold_details?.weight ? ` (${sale.old_gold_details.weight}g ${sale.old_gold_details.purity || ''})` : ''}: -₹${Number(sale.old_gold_value).toLocaleString('en-IN')}</div>` : ''}
+          <div class="bold" style="font-size:15px;">Net Payable: ₹${Number(sale.net_payable).toLocaleString('en-IN')}</div>
+          <div style="font-size:11px;margin-top:4px;">Mode: <b>${sale.payment_mode}</b>${sale.payment_mode === 'SPLIT' ? ` (Cash: ₹${Number(sale.cash_amount || 0).toLocaleString('en-IN')} | Bank: ₹${Number(sale.bank_amount || 0).toLocaleString('en-IN')})` : ''}</div>
+          ${Number(sale.balance_amount || 0) > 0 ? `<div style="font-size:11px;color:#b91c1c;"><b>Pending Balance: ₹${Number(sale.balance_amount).toLocaleString('en-IN')}</b></div>` : ''}
         </div>
         <hr/>
         <div style="font-size:10px;">${(d.terms || '').replace(/\n/g, '<br/>')}</div>
@@ -322,8 +326,19 @@ export default function GoldSalesView({ customers = [], onRefresh }) {
           )}
           <div className="flex items-center gap-4">
             <div className="text-right">
-              <div className="text-xs text-slate-500">GST: ₹{gstAmt.toFixed(2)}</div>
-              <div className="text-lg font-bold text-slate-800">Net Payable: ₹{netPayable.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+              <div className="text-xs text-slate-500">
+                GST: ₹{gstAmt.toFixed(2)}
+                {oldGoldVal > 0 && <span className="text-amber-700 font-semibold"> • Old Gold: -₹{oldGoldVal.toLocaleString('en-IN')}</span>}
+              </div>
+              {form.paymentMode === 'SPLIT' && (
+                <div className="text-[11px] text-blue-700">
+                  Split Paid: ₹{(Number(form.cashAmount || 0) + Number(form.bankAmount || 0)).toLocaleString('en-IN')}
+                  {Math.max(0, netPayable - (Number(form.cashAmount || 0) + Number(form.bankAmount || 0))) > 0 && (
+                    <span className="text-rose-600 font-semibold"> • Bal: ₹{Math.max(0, netPayable - (Number(form.cashAmount || 0) + Number(form.bankAmount || 0))).toLocaleString('en-IN', { maximumFractionDigits: 2 })}</span>
+                  )}
+                </div>
+              )}
+              <div className="text-lg font-bold text-slate-800">Net Payable: ₹{netPayable.toLocaleString('en-IN', { maximumFractionDigits: 2 })}</div>
             </div>
             <button type="submit" className="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-lg text-sm font-medium">
               Complete Sale & Print
