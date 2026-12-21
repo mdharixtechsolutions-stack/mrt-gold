@@ -21,7 +21,11 @@ export default function GoldSalesView({ customers = [], onRefresh }) {
     cashAmount: '',
     bankAmount: '',
     gstPercent: 3,
-    discountAmount: 0
+    discountAmount: 0,
+    oldGoldEnabled: false,
+    oldGoldWeight: '',
+    oldGoldPurity: '22K (916)',
+    oldGoldRate: '6800'
   });
 
   const loadData = async () => {
@@ -86,7 +90,8 @@ export default function GoldSalesView({ customers = [], onRefresh }) {
   const subTotal = cart.reduce((s, c) => s + calcLine(c), 0);
   const taxable = Math.max(0, subTotal - Number(form.discountAmount || 0));
   const gstAmt = (taxable * Number(form.gstPercent || 0)) / 100;
-  const netPayable = taxable + gstAmt;
+  const oldGoldVal = form.oldGoldEnabled ? Number(form.oldGoldWeight || 0) * Number(form.oldGoldRate || 0) : 0;
+  const netPayable = Math.max(0, taxable + gstAmt - oldGoldVal);
 
   const handleCheckout = async (e) => {
     e.preventDefault();
@@ -96,6 +101,8 @@ export default function GoldSalesView({ customers = [], onRefresh }) {
     try {
       const res = await api.post('/gold-trade/sales', {
         ...form,
+        oldGoldValue: oldGoldVal,
+        oldGoldDetails: form.oldGoldEnabled ? { weight: form.oldGoldWeight, purity: form.oldGoldPurity, rate: form.oldGoldRate } : null,
         items: cart.map((c) => ({ ...c, lineTotal: calcLine(c) }))
       });
       setLastSale(res.data?.sale);
@@ -290,7 +297,7 @@ export default function GoldSalesView({ customers = [], onRefresh }) {
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t">
-          <div className="flex gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <label className="text-xs text-slate-600">
               Discount ₹
               <input type="number" value={form.discountAmount} onChange={(e) => setForm({ ...form, discountAmount: e.target.value })} className="ml-2 w-24 px-2 py-1 border rounded text-sm" />
@@ -299,7 +306,20 @@ export default function GoldSalesView({ customers = [], onRefresh }) {
               GST %
               <input type="number" step="0.1" value={form.gstPercent} onChange={(e) => setForm({ ...form, gstPercent: e.target.value })} className="ml-2 w-16 px-2 py-1 border rounded text-sm" />
             </label>
+            <label className="text-xs font-medium text-amber-800 flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" checked={form.oldGoldEnabled} onChange={(e) => setForm({ ...form, oldGoldEnabled: e.target.checked })} />
+              Old Gold Exchange
+            </label>
           </div>
+          {form.oldGoldEnabled && (
+            <div className="w-full grid grid-cols-3 gap-2 bg-amber-50 p-2.5 rounded-lg border border-amber-200">
+              <input type="number" step="0.001" placeholder="Old Gold Wt (g)" value={form.oldGoldWeight} onChange={(e) => setForm({ ...form, oldGoldWeight: e.target.value })} className="px-2 py-1.5 border rounded text-xs bg-white" />
+              <select value={form.oldGoldPurity} onChange={(e) => setForm({ ...form, oldGoldPurity: e.target.value })} className="px-2 py-1.5 border rounded text-xs bg-white">
+                <option>22K (916)</option><option>18K (750)</option><option>24K (999)</option>
+              </select>
+              <input type="number" placeholder="Old Gold Rate/g ₹" value={form.oldGoldRate} onChange={(e) => setForm({ ...form, oldGoldRate: e.target.value })} className="px-2 py-1.5 border rounded text-xs bg-white" />
+            </div>
+          )}
           <div className="flex items-center gap-4">
             <div className="text-right">
               <div className="text-xs text-slate-500">GST: ₹{gstAmt.toFixed(2)}</div>

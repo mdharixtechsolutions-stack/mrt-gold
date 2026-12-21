@@ -405,6 +405,8 @@ router.post('/sales', async (req, res, next) => {
       discountAmount = 0,
       savingsEnrollmentId = null,
       savingsRedeemedAmount = 0,
+      oldGoldValue = 0,
+      oldGoldDetails = null,
       items = []
     } = req.body;
 
@@ -462,7 +464,8 @@ router.post('/sales', async (req, res, next) => {
       const gstAmount = Number(((taxable * Number(gstPercent || 0)) / 100).toFixed(2));
       const grandTotal = Number((taxable + gstAmount).toFixed(2));
       const savingsUsed = Math.min(grandTotal, Number(savingsRedeemedAmount || 0));
-      const netPayable = Number((grandTotal - savingsUsed).toFixed(2));
+      const oldGoldDed = Math.min(Math.max(0, grandTotal - savingsUsed), Number(oldGoldValue || 0));
+      const netPayable = Number(Math.max(0, grandTotal - savingsUsed - oldGoldDed).toFixed(2));
 
       const sale = {
         id: Date.now(),
@@ -483,6 +486,8 @@ router.post('/sales', async (req, res, next) => {
         balance_amount: balance,
         savings_enrollment_id: savingsEnrollmentId,
         savings_redeemed_amount: savingsUsed,
+        old_gold_value: oldGoldDed,
+        old_gold_details: oldGoldDetails,
         net_payable: netPayable,
         items: soldItems,
         created_by: req.user?.username || 'Admin',
